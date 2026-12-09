@@ -1,0 +1,11 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data: raw AirfRANS download and extracted tables are reproducible from src/extract.py
+data/
+
+# OS / editor
+.DS_Store
