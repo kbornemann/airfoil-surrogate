@@ -1,6 +1,6 @@
 # Airfoil surrogate models
 
-Fast machine-learning stand-ins ("surrogates") for 2D airfoil CFD. Given an airfoil shape, angle of attack and Reynolds number, the models predict **lift (Cl)**, **drag (Cd)** and the **surface pressure distribution (Cp)** in microseconds instead of the minutes-to-hours a RANS simulation takes.
+Machine-learning surrogates for 2D airfoil CFD. Given an airfoil shape, angle of attack and Reynolds number, the models predict **lift (Cl)**, **drag (Cd)** and the **surface pressure distribution (Cp)** in microseconds instead of the minutes-to-hours a RANS simulation takes.
 
 The project compares simple classical models with neural networks. It tests every model on more than accuracy:
 
