@@ -99,18 +99,6 @@ One MLP predicts all 256 surface points at once. The physics check integrates th
 ![Test error by task](figures/baselines/errors_by_task.png)
 ![Angle extrapolation](figures/baselines/aoa_extrapolation.png)
 
-## Findings so far
-
-- **GPs are the best lift models everywhere,** even with 200 training cases and outside the training range. Lift is a smooth function of these five inputs.
-- **The MLP is by far the best drag model inside the training range:** 0.6% error versus 1.6% for the best GP. It loses that lead when extrapolating in Reynolds number.
-- **GPs can fail badly when extrapolating in Re.** Trained without the validation cases, the GP's drag error on the Reynolds test set reached 181% (random validation) and 721% (edge validation), because the kernel's signal variance ran to its upper bound. Capping the variance and retraining on train + validation reduce this, but single low-Re cases are still off by 250–570%.
-- **Boosted trees cannot extrapolate.** Their predictions stay flat outside the training range, which gives about 10× worse lift error on the angle test set.
-- **Fixed-length cosine learning-rate decay made the MLP reproducible.** With a constant learning rate, refitting the same model changed the lift error from 0.0127 to 0.0223. With cosine decay, three seeds land within 0.0126–0.0133.
-- **The dataset has no stall.** The lift slope drops from 6.1/rad at low α to 3.7/rad at 13–15°, but lift never falls. The models have not seen separated flow, apart from a few thin, cambered airfoils at negative α.
-- **Viscous drag dominates at low α:** about 80% of total drag near 0°, falling to about 25% at 15°.
-
-![Exploration: Cp examples](figures/exploration/cp_examples.png)
-
 ## Cost
 
 | Model | Fit | Prediction |
