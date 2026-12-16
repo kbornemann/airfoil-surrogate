@@ -174,7 +174,7 @@ def extract(root: Path, out: Path, workers: int, limit: int | None = None) -> pd
     df.to_csv(out / "scalars.csv", index=False)
     offsets = np.concatenate([[0], np.cumsum([s.shape[0] for s in surfaces])])
     stacked = np.concatenate(surfaces, axis=0)
-    np.savez_compressed(out / "surface.npz", names=np.array(df["name"]), offsets=offsets,
+    np.savez_compressed(out / "surface.npz", names=df["name"].to_numpy(dtype=str), offsets=offsets,
                         x=stacked[:, 0], y=stacked[:, 1], cp=stacked[:, 2])
     return df
 

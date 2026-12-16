@@ -134,6 +134,7 @@ def test_process_one_and_extract_end_to_end(tmp_path):
 
     df = extract.extract(tmp_path, tmp_path / "out", workers=1)
     assert bool(df.loc[0, "full_train"]) and not bool(df.loc[0, "full_test"])
-    z = np.load(tmp_path / "out" / "surface.npz")
+    z = np.load(tmp_path / "out" / "surface.npz")  # allow_pickle=False: names must be a plain string array
     assert z["offsets"].tolist() == [0, len(xy)]
     assert np.allclose(z["cp"], surf[:, 2])
+    assert z["names"].tolist() == [NAME]
