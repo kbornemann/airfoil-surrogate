@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 TASKS = ("full", "scarce", "reynolds", "aoa")
+GEOMETRIC_FEATURES = ("thickness", "max_camber", "camber_pos", "alpha_deg", "reynolds")
 VAL_FRACTION = 0.10  # chosen 2026-12-09
 EDGE_VARIABLE = {"reynolds": "reynolds", "aoa": "alpha_deg"}
 
@@ -70,6 +71,36 @@ class SurfaceData:
     def __getitem__(self, name: str) -> np.ndarray:
         i = self._index[name]
         return self._xyc[self._offsets[i]:self._offsets[i + 1]]
+
+
+# ---------------------------------------------------------------------------
+# Geometric features
+# ---------------------------------------------------------------------------
+
+def camber_stats(row: pd.Series, n: int = 1001) -> tuple[float, float]:
+    """(max camber as fraction of chord, its chordwise position x/c) from the NACA camber line.
+
+    Works the same for both families. Symmetric airfoils get (0, 0); this includes the
+    4-digit airfoils with P = 0, whose M parameter has no effect on the shape.
+    """
+    from airfrans.naca_generator import camber_line
+
+    x = np.linspace(0, 1, n)
+    if row.naca_family == 4:
+        params = [row.naca4_m, row.naca4_p]
+    else:
+        params = [row.naca5_l, row.naca5_p, row.naca5_q]
+    yc = np.abs(camber_line(np.array(params, dtype=float), x)[0])
+    i = int(np.argmax(yc))
+    return (float(yc[i]), float(x[i])) if yc[i] > 1e-6 else (0.0, 0.0)
+
+
+def add_geometric_features(df: pd.DataFrame) -> pd.DataFrame:
+    """Return a copy with ``max_camber`` and ``camber_pos`` columns added."""
+    out = df.copy()
+    stats = np.array([camber_stats(r) for r in out.itertuples(index=False)])
+    out["max_camber"], out["camber_pos"] = stats[:, 0], stats[:, 1]
+    return out
 
 
 # ---------------------------------------------------------------------------

@@ -24,8 +24,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
-from airfrans.naca_generator import camber_line  # noqa: E402
-from data import SurfaceData, load_scalars  # noqa: E402
+from data import SurfaceData, add_geometric_features, load_scalars  # noqa: E402
 
 # Reference palette (light mode). Categorical: max three hues per scatter.
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
@@ -43,13 +42,6 @@ plt.rcParams.update({
     "axes.axisbelow": True, "legend.frameon": False, "lines.linewidth": 2,
 })
 DOT = dict(s=10, linewidths=0.3, edgecolors="white")
-
-
-def max_camber(row: pd.Series) -> float:
-    """Maximum camber-line height (fraction of chord), comparable across NACA families."""
-    x = np.linspace(0, 1, 401)
-    params = [row.naca4_m, row.naca4_p] if row.naca_family == 4 else [row.naca5_l, row.naca5_p, row.naca5_q]
-    return float(np.abs(camber_line(np.array(params), x)[0]).max())
 
 
 def split_upper_lower(xyc: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -237,7 +229,7 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
 
     df = load_scalars(args.data)
-    df["max_camber"] = df.apply(max_camber, axis=1)
+    df = add_geometric_features(df)
     surf = SurfaceData.from_dir(args.data)
 
     fig_split_coverage(df, args.out)
