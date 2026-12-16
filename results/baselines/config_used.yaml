@@ -1,0 +1,70 @@
+seed: 0
+val_fraction: 0.1
+features:
+- thickness
+- max_camber
+- camber_pos
+- alpha_deg
+- reynolds
+runs:
+- task: full
+  val_strategy: random
+- task: scarce
+  val_strategy: random
+- task: reynolds
+  val_strategy: random
+- task: reynolds
+  val_strategy: edge
+- task: aoa
+  val_strategy: random
+- task: aoa
+  val_strategy: edge
+targets:
+- name: cl
+  column: cl
+  transform: none
+- name: cd
+  column: cd
+  transform: none
+- name: log_cd
+  column: cd
+  transform: log
+refit_on_train_plus_val: true
+models:
+  poly_ridge:
+    degree:
+    - 1
+    - 2
+    - 3
+    - 4
+    alpha:
+    - 1.0e-06
+    - 1.0e-05
+    - 0.0001
+    - 0.001
+    - 0.01
+    - 0.1
+  gp:
+    kernel:
+    - rbf
+    - matern52
+  gp_capped:
+    kernel:
+    - rbf
+    - matern52
+    variance_cap:
+    - 1
+    - 10
+    - 100
+  gp_linear:
+    kernel:
+    - rbf
+    - matern52
+  gbt:
+    learning_rate:
+    - 0.03
+    - 0.1
+    max_leaf_nodes:
+    - 15
+    - 31
+    - 63

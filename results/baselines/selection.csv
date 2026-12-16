@@ -1,0 +1,721 @@
+task,val_strategy,target,model,params,val_mae,val_mean_rel
+full,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",0.040915716995709506,
+full,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",0.04091571756997923,
+full,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",0.04091572331267553,
+full,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",0.040915780739583886,
+full,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",0.04091635500316368,
+full,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",0.040922097088579766,
+full,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",0.023018597706758744,
+full,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",0.02301859856959424,
+full,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",0.023018607197948984,
+full,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",0.023018693481539898,
+full,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",0.02301955632178348,
+full,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",0.023028185156911275,
+full,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",0.016488200805394006,
+full,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",0.016488200032286494,
+full,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",0.016488192301231518,
+full,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",0.016488114992709354,
+full,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",0.016487342110382098,
+full,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",0.016480695787515334,
+full,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",0.016047700724335097,
+full,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",0.016047705000916145,
+full,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",0.01604774776612583,
+full,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",0.016048175358511507,
+full,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",0.016052445325155575,
+full,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",0.016102423689929306,
+full,random,cl,gp,"{""kernel"": ""rbf""}",0.014791291174091933,
+full,random,cl,gp,"{""kernel"": ""matern52""}",0.01343537311418223,
+full,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",0.014679426583228811,
+full,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",0.014791331882720717,
+full,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",0.014791291174091933,
+full,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",0.013469798529031768,
+full,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",0.013435379305344044,
+full,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",0.013435388537771062,
+full,random,cl,gp_linear,"{""kernel"": ""rbf""}",0.040915716931901755,
+full,random,cl,gp_linear,"{""kernel"": ""matern52""}",0.01297003889806116,
+full,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",0.02628293266931862,
+full,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",0.02950355276464698,
+full,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",0.02950355276464698,
+full,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",0.028271400325284645,
+full,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.031411296199760616,
+full,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",0.031411296199760616,
+full,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.14611030258794414
+full,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.14611030144507337
+full,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.14611029001636705
+full,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.14611017572945909
+full,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.14610903287587984
+full,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.14609760588997597
+full,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.06722138874884265
+full,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.06722138745010828
+full,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.06722137446276819
+full,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.06722124458973577
+full,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.06721994589627128
+full,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.06720696264580275
+full,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.06763166488742486
+full,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.06763165996474996
+full,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.0676316107380866
+full,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.06763111847997769
+full,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.06762619675114806
+full,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.06757706441597812
+full,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.07552808797766686
+full,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.07552807068272545
+full,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.07552789773404113
+full,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.0755261683204923
+full,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.0755088815128094
+full,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.07533674485036942
+full,random,cd,gp,"{""kernel"": ""rbf""}",,0.03776504537994932
+full,random,cd,gp,"{""kernel"": ""matern52""}",,0.02756552827940505
+full,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.0385489799938946
+full,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.03776503594371753
+full,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.037765054480577015
+full,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.03098052480184496
+full,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.03267133415277322
+full,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.02763219070932582
+full,random,cd,gp_linear,"{""kernel"": ""rbf""}",,0.03739666378954434
+full,random,cd,gp_linear,"{""kernel"": ""matern52""}",,0.027593839832317325
+full,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.04644716854705967
+full,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.04454993533205589
+full,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.04454993533205589
+full,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.04010685998472729
+full,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.03828260198504028
+full,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.03828260198504028
+full,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.09827586628832233
+full,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.0982758660194922
+full,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.0982758633311909
+full,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.09827583644817812
+full,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.0982755676180637
+full,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.0982728793183468
+full,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.032715614558755844
+full,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.032715613794225586
+full,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.03271560614892512
+full,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.032715529696193325
+full,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.03271476519610895
+full,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.032707122917235584
+full,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.03311987279791186
+full,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.03311986851015484
+full,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.033119825632657696
+full,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.03311939686468483
+full,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.0331151098848808
+full,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.03307230993179354
+full,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.035766682146788534
+full,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.03576667226391734
+full,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.035766573435773705
+full,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.035765585211122775
+full,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.03575570864094939
+full,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.03565750817500128
+full,random,log_cd,gp,"{""kernel"": ""rbf""}",,0.019794839667504182
+full,random,log_cd,gp,"{""kernel"": ""matern52""}",,0.019748238497215985
+full,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.021879692606872773
+full,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.019794799657486446
+full,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.019794989695346647
+full,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.017088676390134443
+full,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.01833671511493515
+full,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.019695849399012644
+full,random,log_cd,gp_linear,"{""kernel"": ""rbf""}",,0.020391878580706645
+full,random,log_cd,gp_linear,"{""kernel"": ""matern52""}",,0.019923623766718593
+full,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.030243047188027266
+full,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.027828213322338664
+full,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.027828213322338664
+full,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.03018465741096003
+full,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.029662283700537983
+full,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.029662283700537983
+scarce,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",0.043540581946905174,
+scarce,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",0.04354056564775045,
+scarce,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",0.04354040265628288,
+scarce,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",0.04353877274958469,
+scarce,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",0.0435224744802684,
+scarce,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",0.04335957151558076,
+scarce,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",0.02786955378506443,
+scarce,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",0.02786953256026989,
+scarce,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",0.02786932031239356,
+scarce,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",0.027867197840412694,
+scarce,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",0.02784597379898875,
+scarce,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",0.027633801357330522,
+scarce,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",0.020932650657767546,
+scarce,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",0.020932628730939422,
+scarce,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",0.020932409472030112,
+scarce,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",0.020930217819411283,
+scarce,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",0.02090839471913549,
+scarce,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",0.02069928896559556,
+scarce,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",0.0494077692636866,
+scarce,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",0.04940776086800386,
+scarce,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",0.04940767368216005,
+scarce,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",0.04940648303516094,
+scarce,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",0.04936637458227604,
+scarce,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",0.04986675722147795,
+scarce,random,cl,gp,"{""kernel"": ""rbf""}",0.019878193599142387,
+scarce,random,cl,gp,"{""kernel"": ""matern52""}",0.021131319258044273,
+scarce,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",0.0206761478190888,
+scarce,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",0.01987813621660619,
+scarce,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",0.019878068807349776,
+scarce,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",0.021829182597568636,
+scarce,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",0.021131332060124863,
+scarce,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",0.021131332060124863,
+scarce,random,cl,gp_linear,"{""kernel"": ""rbf""}",0.020958533577131302,
+scarce,random,cl,gp_linear,"{""kernel"": ""matern52""}",0.02104973403861985,
+scarce,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",0.10010064736104722,
+scarce,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",0.10010064736104722,
+scarce,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",0.10010064736104722,
+scarce,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",0.07087609984211954,
+scarce,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.07087609984211954,
+scarce,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",0.07087609984211954,
+scarce,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.17833015025332263
+scarce,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.17833015256645476
+scarce,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.1783301756977691
+scarce,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.1783304070102356
+scarce,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.17833272006718728
+scarce,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.17835584386404116
+scarce,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.062160930937108595
+scarce,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.06216092519691213
+scarce,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.06216086779500375
+scarce,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.06216029378155767
+scarce,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.062154554210729254
+scarce,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.0620972147750513
+scarce,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.08201703118867618
+scarce,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.08201696683737987
+scarce,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.0820163233425363
+scarce,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.08200989020503271
+scarce,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.08194573931722347
+scarce,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.08132169353494803
+scarce,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.3236493747693331
+scarce,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.32363799798254683
+scarce,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.3235243339107439
+scarce,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.32239795192564913
+scarce,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.3120524618060415
+scarce,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.25478038431901606
+scarce,random,cd,gp,"{""kernel"": ""rbf""}",,0.08925588284672452
+scarce,random,cd,gp,"{""kernel"": ""matern52""}",,0.06459726085187809
+scarce,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.09538447492469679
+scarce,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.08938352232729285
+scarce,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.08536365353279893
+scarce,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.08408817769143008
+scarce,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.06459740926820637
+scarce,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.07433615368686773
+scarce,random,cd,gp_linear,"{""kernel"": ""rbf""}",,0.0817849007906612
+scarce,random,cd,gp_linear,"{""kernel"": ""matern52""}",,0.06111403240725397
+scarce,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.08277329696689849
+scarce,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.08277329696689849
+scarce,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.08277329696689849
+scarce,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.08780013932117085
+scarce,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.08780013932117085
+scarce,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.08780013932117085
+scarce,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.15344952369491766
+scarce,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.15344952890466443
+scarce,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.1534495810020972
+scarce,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.1534501019728531
+scarce,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.15345531132318777
+scarce,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.15350736913006022
+scarce,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.0431266000034146
+scarce,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.04312658918208726
+scarce,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.04312648096890551
+scarce,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.04312539884607132
+scarce,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.04311457851590851
+scarce,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.043006464937530235
+scarce,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.04987425512109249
+scarce,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.049874193347129545
+scarce,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.049873575625001235
+scarce,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.049867400152963336
+scarce,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.04980581980648981
+scarce,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.049214902480352665
+scarce,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.25537068075946334
+scarce,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.2553621176795802
+scarce,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.25527657410829324
+scarce,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.25442973762110305
+scarce,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.24671402595141284
+scarce,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.2055273583562535
+scarce,random,log_cd,gp,"{""kernel"": ""rbf""}",,0.06930259194351093
+scarce,random,log_cd,gp,"{""kernel"": ""matern52""}",,0.06281160686046017
+scarce,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.06225303921120674
+scarce,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.06676178484624605
+scarce,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.06682739706911685
+scarce,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.047870279381399816
+scarce,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.06281196240952046
+scarce,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.06281335898294325
+scarce,random,log_cd,gp_linear,"{""kernel"": ""rbf""}",,0.06555722983441396
+scarce,random,log_cd,gp_linear,"{""kernel"": ""matern52""}",,0.06363591672739521
+scarce,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.06798071412078945
+scarce,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.06798071412078945
+scarce,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.06798071412078945
+scarce,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.06770485586392241
+scarce,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.06770485586392241
+scarce,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.06770485586392241
+reynolds,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",0.037950995700253225,
+reynolds,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",0.037950995246564964,
+reynolds,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",0.03795099070968278,
+reynolds,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",0.037950945340894424,
+reynolds,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",0.03795049165638844,
+reynolds,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",0.037945955149207566,
+reynolds,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",0.021192786274122462,
+reynolds,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",0.02119278308620083,
+reynolds,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",0.021192751206990428,
+reynolds,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",0.021192432415449058,
+reynolds,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",0.02118924455633949,
+reynolds,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",0.021158325918487226,
+reynolds,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",0.0143126422687038,
+reynolds,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",0.014312639950461548,
+reynolds,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",0.014312616768172928,
+reynolds,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",0.014312384958736515,
+reynolds,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",0.014310068208906434,
+reynolds,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",0.014287146829914311,
+reynolds,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",0.014762035286229635,
+reynolds,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",0.014762034745029446,
+reynolds,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",0.014762029331732042,
+reynolds,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",0.014761975069122362,
+reynolds,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",0.014761419519566927,
+reynolds,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",0.014776007658528583,
+reynolds,random,cl,gp,"{""kernel"": ""rbf""}",0.012203441113514697,
+reynolds,random,cl,gp,"{""kernel"": ""matern52""}",0.010677813364167631,
+reynolds,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",0.011728356444493186,
+reynolds,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",0.012203438762621994,
+reynolds,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",0.012203445118357907,
+reynolds,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",0.010460755707691994,
+reynolds,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",0.010656858091813888,
+reynolds,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",0.010677803522082963,
+reynolds,random,cl,gp_linear,"{""kernel"": ""rbf""}",0.011255874857792758,
+reynolds,random,cl,gp_linear,"{""kernel"": ""matern52""}",0.01092133430055338,
+reynolds,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",0.03647709213902955,
+reynolds,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",0.038689293482761664,
+reynolds,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",0.038689293482761664,
+reynolds,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",0.04102369266721123,
+reynolds,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.040917671578267985,
+reynolds,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",0.040917671578267985,
+reynolds,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.1644110139249019
+reynolds,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.16441101224843385
+reynolds,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.1644109954837572
+reynolds,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.16441082783736669
+reynolds,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.1644091514110376
+reynolds,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.16439239090455016
+reynolds,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.07110730922318434
+reynolds,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.07110730729413509
+reynolds,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.07110728800364828
+reynolds,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.07110709509934336
+reynolds,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.0711051661125945
+reynolds,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.07108588187192233
+reynolds,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.08396500889749385
+reynolds,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.0839649975421622
+reynolds,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.08396488398920196
+reynolds,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.08396374849524033
+reynolds,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.08395239711794511
+reynolds,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.08383923779598135
+reynolds,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.0937434478134559
+reynolds,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.09374342239811481
+reynolds,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.09374316824515148
+reynolds,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.09374062676040384
+reynolds,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.09371521649603802
+reynolds,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.0934616570955056
+reynolds,random,cd,gp,"{""kernel"": ""rbf""}",,0.10576135015597683
+reynolds,random,cd,gp,"{""kernel"": ""matern52""}",,0.08729407875966118
+reynolds,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.033939149003739656
+reynolds,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.10548916040317445
+reynolds,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.10576136851070794
+reynolds,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.032243167658850644
+reynolds,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.0850047053447956
+reynolds,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.08687131834173907
+reynolds,random,cd,gp_linear,"{""kernel"": ""rbf""}",,0.10463314935146575
+reynolds,random,cd,gp_linear,"{""kernel"": ""matern52""}",,0.08723093207654255
+reynolds,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.051982411301800646
+reynolds,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.05224395901818981
+reynolds,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.05224395901818981
+reynolds,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.05448002007023978
+reynolds,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.05624662636126631
+reynolds,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.05624662636126631
+reynolds,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.11456109796880268
+reynolds,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.11456109712093093
+reynolds,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.11456108864221504
+reynolds,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.1145610038551994
+reynolds,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.11456015599935161
+reynolds,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.11455167887146744
+reynolds,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.031016634932911322
+reynolds,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.031016634619310892
+reynolds,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.031016631483305832
+reynolds,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.03101660012320414
+reynolds,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.031016286517043433
+reynolds,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.03101314994146521
+reynolds,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.04388780344389574
+reynolds,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.04388779149975314
+reynolds,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.0438876720586015
+reynolds,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.04388647767440863
+reynolds,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.043874536564886144
+reynolds,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.04375539854005686
+reynolds,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.05095376729649936
+reynolds,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.05095375454083423
+reynolds,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.05095362698405444
+reynolds,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.05095235140361276
+reynolds,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.05093959445270462
+reynolds,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.05081201564633662
+reynolds,random,log_cd,gp,"{""kernel"": ""rbf""}",,0.07479062599488177
+reynolds,random,log_cd,gp,"{""kernel"": ""matern52""}",,0.07761940070115773
+reynolds,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.08225035712972355
+reynolds,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.07705699651404044
+reynolds,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.07479087120180111
+reynolds,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.032069353560058314
+reynolds,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.07340702338730747
+reynolds,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.077528349255
+reynolds,random,log_cd,gp_linear,"{""kernel"": ""rbf""}",,0.07562924698274226
+reynolds,random,log_cd,gp_linear,"{""kernel"": ""matern52""}",,0.07807497458713444
+reynolds,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.038952995260401704
+reynolds,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.041661385486557095
+reynolds,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.041661385486557095
+reynolds,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.03855754357375194
+reynolds,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.041196828398677214
+reynolds,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.041196828398677214
+reynolds,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",0.04360594460834252,
+reynolds,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",0.0436059443399331,
+reynolds,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",0.04360594165583902,
+reynolds,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",0.043605914814917775,
+reynolds,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",0.04360564640762713,
+reynolds,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",0.04360296252705299,
+reynolds,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",0.024361016542080435,
+reynolds,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",0.024361017177074177,
+reynolds,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",0.02436102352700203,
+reynolds,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",0.02436108702528748,
+reynolds,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",0.024361721908853787,
+reynolds,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",0.02436806082701488,
+reynolds,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",0.016860951244537813,
+reynolds,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",0.016860949425402404,
+reynolds,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",0.016860931234051132,
+reynolds,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",0.01686074932075374,
+reynolds,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",0.01685893021007695,
+reynolds,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",0.01684074207779531,
+reynolds,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",0.02064343483556933,
+reynolds,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",0.020643426936774577,
+reynolds,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",0.020643347949153033,
+reynolds,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",0.020642558105629105,
+reynolds,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",0.020634662915337845,
+reynolds,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",0.020556012695434313,
+reynolds,edge,cl,gp,"{""kernel"": ""rbf""}",0.014568993766848292,
+reynolds,edge,cl,gp,"{""kernel"": ""matern52""}",0.013868882484319762,
+reynolds,edge,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",0.014017494501786758,
+reynolds,edge,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",0.014568915799213487,
+reynolds,edge,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",0.014568966495242924,
+reynolds,edge,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",0.013943901775564508,
+reynolds,edge,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",0.013853270123093895,
+reynolds,edge,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",0.013868881365710694,
+reynolds,edge,cl,gp_linear,"{""kernel"": ""rbf""}",0.02433460245754804,
+reynolds,edge,cl,gp_linear,"{""kernel"": ""matern52""}",0.013894556170999842,
+reynolds,edge,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",0.03840936803260043,
+reynolds,edge,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",0.03794423652661758,
+reynolds,edge,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",0.03794423652661758,
+reynolds,edge,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",0.03916682898381521,
+reynolds,edge,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.040630410365792215,
+reynolds,edge,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",0.040630410365792215,
+reynolds,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.15561691340694397
+reynolds,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.1556169113543856
+reynolds,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.155616890828807
+reynolds,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.15561668557355143
+reynolds,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.15561463307402396
+reynolds,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.15559411338009263
+reynolds,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.09625456739710364
+reynolds,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.09625456586229159
+reynolds,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.09625455051417753
+reynolds,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.09625439703363564
+reynolds,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.09625286228812889
+reynolds,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.09623752082080042
+reynolds,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.11236295416877536
+reynolds,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.11236294450943624
+reynolds,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.11236284791617049
+reynolds,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.11236188199677263
+reynolds,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.11235222412833691
+reynolds,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.11225577802146063
+reynolds,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.13311717841944315
+reynolds,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.13311711272433815
+reynolds,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.1331164557832208
+reynolds,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.1331098873651775
+reynolds,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.1330443021613041
+reynolds,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.13239803139064546
+reynolds,edge,cd,gp,"{""kernel"": ""rbf""}",,0.17693964900820988
+reynolds,edge,cd,gp,"{""kernel"": ""matern52""}",,0.1351134246437917
+reynolds,edge,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.13818379319240914
+reynolds,edge,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.16986391190787056
+reynolds,edge,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.17693950294592636
+reynolds,edge,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.12780137179563578
+reynolds,edge,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.1280147207764909
+reynolds,edge,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.13233603669637325
+reynolds,edge,cd,gp_linear,"{""kernel"": ""rbf""}",,0.17806525481365784
+reynolds,edge,cd,gp_linear,"{""kernel"": ""matern52""}",,0.13440787383289826
+reynolds,edge,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.09637583887107334
+reynolds,edge,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.09705684915398378
+reynolds,edge,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.09705684915398378
+reynolds,edge,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.095861557005849
+reynolds,edge,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.0988324890970042
+reynolds,edge,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.0988324890970042
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.11847930747115505
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.11847930779604596
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.11847931104495377
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.11847934353386247
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.1184796684060952
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.11848291544359434
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.05496523822272982
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.054965236180473845
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.05496521575792264
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.05496501153325894
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.05496296937145034
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.05494371318574744
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.061917605384111674
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.061917595890336144
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.06191750095282472
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.06191655160179263
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.06190706049916375
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.06181238964605265
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.07449790280043155
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.07449786009018557
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.0744974329934743
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.07449316260139066
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.07445051612334451
+reynolds,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.07402972969647938
+reynolds,edge,log_cd,gp,"{""kernel"": ""rbf""}",,0.13579077498530545
+reynolds,edge,log_cd,gp,"{""kernel"": ""matern52""}",,0.12927461952111513
+reynolds,edge,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.10861032772552028
+reynolds,edge,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.13215997727245893
+reynolds,edge,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.13579056224363778
+reynolds,edge,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.09655714986625309
+reynolds,edge,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.11073902906562033
+reynolds,edge,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.12217466742532931
+reynolds,edge,log_cd,gp_linear,"{""kernel"": ""rbf""}",,0.13143686105740693
+reynolds,edge,log_cd,gp_linear,"{""kernel"": ""matern52""}",,0.12568371493992467
+reynolds,edge,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.06642167583731266
+reynolds,edge,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.06598601957971122
+reynolds,edge,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.06598601957971122
+reynolds,edge,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.0760375131638129
+reynolds,edge,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.06978136747916514
+reynolds,edge,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.06978136747916514
+aoa,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",0.03849132981630832,
+aoa,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",0.03849132989648616,
+aoa,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",0.038491330698264346,
+aoa,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",0.03849133871600825,
+aoa,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",0.03849141888965853,
+aoa,random,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",0.03849222024739048,
+aoa,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",0.018070067975985888,
+aoa,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",0.018070068566827767,
+aoa,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",0.01807007447524544,
+aoa,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",0.018070133559307092,
+aoa,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",0.018070724388420546,
+aoa,random,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",0.01807663152967477,
+aoa,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",0.015166744878900771,
+aoa,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",0.015166743624633484,
+aoa,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",0.015166731081987395,
+aoa,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",0.015166605658047425,
+aoa,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",0.015165351670672334,
+aoa,random,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",0.015153830270434862,
+aoa,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",0.01642707760832212,
+aoa,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",0.01642708046453271,
+aoa,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",0.016427109026742288,
+aoa,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",0.01642739465914206,
+aoa,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",0.016430251994182476,
+aoa,random,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",0.016458908127731892,
+aoa,random,cl,gp,"{""kernel"": ""rbf""}",0.01362581095759385,
+aoa,random,cl,gp,"{""kernel"": ""matern52""}",0.013094432331547773,
+aoa,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",0.013423854653749756,
+aoa,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",0.013625767704230279,
+aoa,random,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",0.01362578204469721,
+aoa,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",0.012818795609581967,
+aoa,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",0.01304970602054321,
+aoa,random,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",0.013094405097336725,
+aoa,random,cl,gp_linear,"{""kernel"": ""rbf""}",0.01433024177960054,
+aoa,random,cl,gp_linear,"{""kernel"": ""matern52""}",0.013156088798358192,
+aoa,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",0.027747807818254828,
+aoa,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",0.029224225450778563,
+aoa,random,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",0.029224225450778563,
+aoa,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",0.028579523729031144,
+aoa,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.028999227228676865,
+aoa,random,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",0.028999227228676865,
+aoa,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.09114324191559633
+aoa,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.09114324072818583
+aoa,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.09114322885408235
+aoa,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.0911431101132161
+aoa,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.09114192272135421
+aoa,random,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.09113005048258813
+aoa,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.03499760050132813
+aoa,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.03499759939578286
+aoa,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.03499758834033223
+aoa,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.034997477786022885
+aoa,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.03499637226263587
+aoa,random,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.03498531899898028
+aoa,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.020013522308628316
+aoa,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.02001352105795158
+aoa,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.0200135085512002
+aoa,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.02001338348534474
+aoa,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.020012132992675218
+aoa,random,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.019999644612408676
+aoa,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.016671961614007795
+aoa,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.016671960986986385
+aoa,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.01667195471664144
+aoa,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.01667189200021312
+aoa,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.016671263539317784
+aoa,random,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.016664850459403992
+aoa,random,cd,gp,"{""kernel"": ""rbf""}",,0.010226945406491501
+aoa,random,cd,gp,"{""kernel"": ""matern52""}",,0.009150297862754677
+aoa,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.010558363357475922
+aoa,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.010274793082866487
+aoa,random,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.01022695031828905
+aoa,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.009961378665727359
+aoa,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.009483813976269271
+aoa,random,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.00926786817977567
+aoa,random,cd,gp_linear,"{""kernel"": ""rbf""}",,0.010220955841753964
+aoa,random,cd,gp_linear,"{""kernel"": ""matern52""}",,0.009225077661847061
+aoa,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.03412093961752344
+aoa,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.03246073890131555
+aoa,random,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.03246073890131555
+aoa,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.031340305635893205
+aoa,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.031500247676080305
+aoa,random,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.031500247676080305
+aoa,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.06686232327737521
+aoa,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.06686232350704055
+aoa,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.06686232580369332
+aoa,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.06686234877017967
+aoa,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.06686257843083729
+aoa,random,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.06686487461689199
+aoa,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.022076476998387766
+aoa,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.022076476995617537
+aoa,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.022076476967915648
+aoa,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.0220764766909137
+aoa,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.022076473922612926
+aoa,random,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.02207644641131068
+aoa,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.014553309955360517
+aoa,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.014553308340217388
+aoa,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.014553292188811528
+aoa,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.014553130677429593
+aoa,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.014551515831075964
+aoa,random,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.014535394052251327
+aoa,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.011748439676279329
+aoa,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.011748440430605819
+aoa,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.01174844797381576
+aoa,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.01174852340060453
+aoa,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.011749723746131948
+aoa,random,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.01176267909030734
+aoa,random,log_cd,gp,"{""kernel"": ""rbf""}",,0.009168701007071076
+aoa,random,log_cd,gp,"{""kernel"": ""matern52""}",,0.008583402148836438
+aoa,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.009788224146385912
+aoa,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.009265788472933212
+aoa,random,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.009168702538565115
+aoa,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.009406106792035988
+aoa,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.008962058308891612
+aoa,random,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.008710172508842148
+aoa,random,log_cd,gp_linear,"{""kernel"": ""rbf""}",,0.009184726269241893
+aoa,random,log_cd,gp_linear,"{""kernel"": ""matern52""}",,0.008684994781866563
+aoa,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.029787832352776843
+aoa,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.02975592826386638
+aoa,random,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.02975592826386638
+aoa,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.030624136835554337
+aoa,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.028207963198181828
+aoa,random,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.028207963198181828
+aoa,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",0.05003620713957095,
+aoa,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",0.0500362061329524,
+aoa,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",0.050036196066767714,
+aoa,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",0.050036095405069404,
+aoa,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",0.050035088802913706,
+aoa,edge,cl,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",0.05002502426385047,
+aoa,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",0.025037368511134573,
+aoa,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",0.025037364357689385,
+aoa,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",0.02503732282324141,
+aoa,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",0.02503690747926232,
+aoa,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",0.02503275408958287,
+aoa,edge,cl,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",0.024991225203418073,
+aoa,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",0.01677372042665597,
+aoa,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",0.01677372296135761,
+aoa,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",0.016773748308321908,
+aoa,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",0.016774001772704585,
+aoa,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",0.016776535890561967,
+aoa,edge,cl,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",0.016806284418635763,
+aoa,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",0.01911763001797209,
+aoa,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",0.01911762327417619,
+aoa,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",0.019117555836513152,
+aoa,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",0.01911688148939051,
+aoa,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",0.01911014097443109,
+aoa,edge,cl,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",0.019055192796125324,
+aoa,edge,cl,gp,"{""kernel"": ""rbf""}",0.014829823136063772,
+aoa,edge,cl,gp,"{""kernel"": ""matern52""}",0.013659176258499156,
+aoa,edge,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",0.015566283866840992,
+aoa,edge,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",0.01482982666638016,
+aoa,edge,cl,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",0.01482982666638016,
+aoa,edge,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",0.015501436844800487,
+aoa,edge,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",0.013688068526678629,
+aoa,edge,cl,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",0.01365917568060335,
+aoa,edge,cl,gp_linear,"{""kernel"": ""rbf""}",0.020638523481990356,
+aoa,edge,cl,gp_linear,"{""kernel"": ""matern52""}",0.018413633134707823,
+aoa,edge,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",0.08283969348209776,
+aoa,edge,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",0.08325564462240125,
+aoa,edge,cl,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",0.08325564462240125,
+aoa,edge,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",0.07911284244091608,
+aoa,edge,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",0.08104096947516516,
+aoa,edge,cl,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",0.08104096947516516,
+aoa,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.18974238735915017
+aoa,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.18974238581426092
+aoa,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.1897423703653704
+aoa,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.1897422158766804
+aoa,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.18974067101126804
+aoa,edge,cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.18972522450563079
+aoa,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.05547468665614994
+aoa,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.055474688859036024
+aoa,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.055474710887893186
+aoa,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.05547493117612838
+aoa,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.055477134024772876
+aoa,edge,cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.055499159140988165
+aoa,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.03103254392106113
+aoa,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.03103255064306736
+aoa,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.031032617862989074
+aoa,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.031033290048098322
+aoa,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.031040010488258586
+aoa,edge,cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.03110707409268964
+aoa,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.01886533865463478
+aoa,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.01886533890506831
+aoa,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.01886534140939835
+aoa,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.01886536645228635
+aoa,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.01886561684040667
+aoa,edge,cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.018868894508803663
+aoa,edge,cd,gp,"{""kernel"": ""rbf""}",,0.015065916142801575
+aoa,edge,cd,gp,"{""kernel"": ""matern52""}",,0.01409477175998832
+aoa,edge,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.01729040002105851
+aoa,edge,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.015441744635075565
+aoa,edge,cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.015065922671873028
+aoa,edge,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.016646548371394378
+aoa,edge,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.014751714202356275
+aoa,edge,cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.014283184783675596
+aoa,edge,cd,gp_linear,"{""kernel"": ""rbf""}",,0.015244809206373472
+aoa,edge,cd,gp_linear,"{""kernel"": ""matern52""}",,0.014331232600092336
+aoa,edge,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.06304462542025098
+aoa,edge,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.06694789558522034
+aoa,edge,cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.06694789558522034
+aoa,edge,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.05894328963685401
+aoa,edge,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.06168759636484876
+aoa,edge,cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.06168759636484876
+aoa,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-06}",,0.1456351173315443
+aoa,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 1e-05}",,0.14563511749398042
+aoa,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.0001}",,0.14563511911834023
+aoa,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.001}",,0.14563513536180145
+aoa,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.01}",,0.14563529778271117
+aoa,edge,log_cd,poly_ridge,"{""degree"": 1, ""alpha"": 0.1}",,0.14563692062193562
+aoa,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-06}",,0.03591683260473727
+aoa,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 1e-05}",,0.0359168317172043
+aoa,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.0001}",,0.035916822841876125
+aoa,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.001}",,0.03591673408874524
+aoa,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.01}",,0.03591584657254185
+aoa,edge,log_cd,poly_ridge,"{""degree"": 2, ""alpha"": 0.1}",,0.03590697292069757
+aoa,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-06}",,0.022504765711243536
+aoa,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 1e-05}",,0.022504772772513386
+aoa,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.0001}",,0.022504843385053062
+aoa,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.001}",,0.022505549494443982
+aoa,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.01}",,0.022512608987831636
+aoa,edge,log_cd,poly_ridge,"{""degree"": 3, ""alpha"": 0.1}",,0.022583044212247428
+aoa,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-06}",,0.013989585620874967
+aoa,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 1e-05}",,0.013989589497057036
+aoa,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.0001}",,0.013989628258721371
+aoa,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.001}",,0.013990015859680469
+aoa,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.01}",,0.013993890301859702
+aoa,edge,log_cd,poly_ridge,"{""degree"": 4, ""alpha"": 0.1}",,0.014032479029499343
+aoa,edge,log_cd,gp,"{""kernel"": ""rbf""}",,0.011535434881278474
+aoa,edge,log_cd,gp,"{""kernel"": ""matern52""}",,0.01162699738974939
+aoa,edge,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 1}",,0.013689365487810811
+aoa,edge,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 10}",,0.011944021963148862
+aoa,edge,log_cd,gp_capped,"{""kernel"": ""rbf"", ""variance_cap"": 100}",,0.011535485652896228
+aoa,edge,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 1}",,0.013583926170682542
+aoa,edge,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 10}",,0.012215997382173969
+aoa,edge,log_cd,gp_capped,"{""kernel"": ""matern52"", ""variance_cap"": 100}",,0.011788622650083047
+aoa,edge,log_cd,gp_linear,"{""kernel"": ""rbf""}",,0.011937677881721575
+aoa,edge,log_cd,gp_linear,"{""kernel"": ""matern52""}",,0.01186883449257507
+aoa,edge,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 15}",,0.05086530888219261
+aoa,edge,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 31}",,0.05386768642073232
+aoa,edge,log_cd,gbt,"{""learning_rate"": 0.03, ""max_leaf_nodes"": 63}",,0.05386768642073232
+aoa,edge,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 15}",,0.04985226346514306
+aoa,edge,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 31}",,0.05357741689210651
+aoa,edge,log_cd,gbt,"{""learning_rate"": 0.1, ""max_leaf_nodes"": 63}",,0.05357741689210651
