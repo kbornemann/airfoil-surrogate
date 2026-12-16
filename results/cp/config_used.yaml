@@ -1,0 +1,45 @@
+seed: 0
+val_fraction: 0.1
+features:
+- thickness
+- max_camber
+- camber_pos
+- alpha_deg
+- reynolds
+n_points: 128
+runs:
+- task: full
+  val_strategy: random
+- task: scarce
+  val_strategy: random
+- task: reynolds
+  val_strategy: random
+- task: reynolds
+  val_strategy: edge
+- task: aoa
+  val_strategy: random
+- task: aoa
+  val_strategy: edge
+training:
+  batch_size: 64
+  schedule: cosine
+  y_scaling: global
+grid:
+  width:
+  - 128
+  - 256
+  - 512
+  depth:
+  - 2
+  - 3
+  - 4
+  lr:
+  - 0.001
+  - 0.003
+  weight_decay:
+  - 0.0
+  - 1.0e-05
+  epochs:
+  - 500
+  - 1500
+refit_on_train_plus_val: true

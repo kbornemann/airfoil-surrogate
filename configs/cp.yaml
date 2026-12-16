@@ -1,0 +1,33 @@
+# Surface pressure (Cp) model. Choices agreed 2026-12-15.
+seed: 0
+val_fraction: 0.10
+features: [thickness, max_camber, camber_pos, alpha_deg, reynolds]
+
+# Cp resampled at cosine-spaced x stations, this many per surface (output = 2 x n_points).
+# Resampling alone changes integrated pressure lift by < 2.5e-4 (checked on all 1000 airfoils).
+n_points: 128
+
+runs:
+  - {task: full, val_strategy: random}
+  - {task: scarce, val_strategy: random}
+  - {task: reynolds, val_strategy: random}
+  - {task: reynolds, val_strategy: edge}
+  - {task: aoa, val_strategy: random}
+  - {task: aoa, val_strategy: edge}
+
+# MLP predicting all points at once. Loss: MSE on raw Cp (one global target scale, so an error
+# of 0.1 in Cp weighs the same at every point; suction peaks dominate). Cosine LR decay to 0.
+training:
+  batch_size: 64
+  schedule: cosine
+  y_scaling: global
+
+# Selected on validation by mean absolute Cp error over all points.
+grid:
+  width: [128, 256, 512]
+  depth: [2, 3, 4]
+  lr: [1.0e-3, 3.0e-3]
+  weight_decay: [0.0, 1.0e-5]
+  epochs: [500, 1500]
+
+refit_on_train_plus_val: true
