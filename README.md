@@ -95,6 +95,10 @@ One MLP predicts all 256 surface points at once. The physics check integrates th
 - Most of the error sits at the **leading-edge suction peak.** On the `full` test set, 77% of airfoils have their worst point within the first 2% of chord. The mean error there is 0.050, against 0.010 on the rest of the surface. The worst cases are at high α, where the peak is sharpest.
 - **Lift from the integrated Cp is close to the direct lift models:** 0.016 versus 0.012 (GP) and 0.013 (MLP) on `full`. So the predicted pressure is physically consistent, at a small cost in lift accuracy.
 - Prediction takes about 2 µs per airfoil for the full distribution.
+- The single worst test case is a strongly cambered airfoil (6.1% camber) at α = −3°. There the model overpredicts the suction peak on the lower surface by about 2.5 in Cp: few training cases have a sharp lower-surface peak.
+
+![Cp predictions](figures/cp/cp_predictions.png)
+![Cp error along the chord and integrated lift](figures/cp/cp_error.png)
 
 ![Test error by task](figures/baselines/errors_by_task.png)
 ![Angle extrapolation](figures/baselines/aoa_extrapolation.png)
@@ -142,6 +146,7 @@ python src/train_baselines.py                                             # resu
 python src/train_mlp.py                                                   # results/mlp
 python src/train_cp.py                                                    # results/cp
 python src/plot_baselines.py                                              # figures/baselines
+python src/plot_cp.py                                                     # figures/cp
 pytest -q
 ```
 
@@ -165,6 +170,7 @@ src/
   train_*.py          grid search, retraining, test evaluation, MLflow logging
   evaluate.py         metrics
   plot_baselines.py   comparison figures
+  plot_cp.py          Cp model figures
   tracking.py         MLflow helpers
 tests/      pytest suite
 results/    summary.csv / selection.csv / predictions per model family
