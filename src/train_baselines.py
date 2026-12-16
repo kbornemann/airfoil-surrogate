@@ -13,6 +13,9 @@ Writes to --out:
   summary.csv       one row per run x target x model: chosen setting, val and test metrics, timings
   selection.csv     every grid setting tried, with its validation score
   predictions.csv   test-set predictions of every chosen model (for parity plots later)
+
+Also logs every model run to local MLflow (experiment 'baselines'; see src/tracking.py),
+unless --no-mlflow is given.
 """
 from __future__ import annotations
 
@@ -30,6 +33,7 @@ from joblib import Parallel, delayed
 from data import add_geometric_features, load_scalars, make_split
 from evaluate import SELECTION_METRIC, regression_metrics
 from models import expand_grid, make_model
+import tracking  # noqa: F401  (also disables MLflow telemetry)
 
 TRANSFORMS = {"none": (lambda y: y, lambda z: z), "log": (np.log, np.exp)}
 
@@ -116,6 +120,9 @@ def main() -> None:
     ap.add_argument("--data", type=Path, default=Path("data/processed"))
     ap.add_argument("--out", type=Path, default=Path("results/baselines"))
     ap.add_argument("--jobs", type=int, default=8, help="Parallel grid fits")
+    ap.add_argument("--experiment", default="baselines", help="MLflow experiment name")
+    ap.add_argument("--run-name", default=None, help="MLflow parent run name (default: output folder name)")
+    ap.add_argument("--no-mlflow", action="store_true", help="Skip MLflow logging")
     args = ap.parse_args()
 
     config = yaml.safe_load(args.config.read_text())
@@ -128,6 +135,12 @@ def main() -> None:
     predictions.to_csv(args.out / "predictions.csv", index=False)
     (args.out / "config_used.yaml").write_text(yaml.safe_dump(config, sort_keys=False))
     print(f"Wrote results to {args.out}")
+
+    if not args.no_mlflow:
+        tracking.init(args.experiment)
+        run_id = tracking.log_baseline_summary(summary, config, args.run_name or args.out.name,
+                                               [args.out / "summary.csv", args.out / "selection.csv"])
+        print(f"Logged to MLflow experiment '{args.experiment}', parent run {run_id}")
 
 
 if __name__ == "__main__":

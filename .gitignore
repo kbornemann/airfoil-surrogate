@@ -7,5 +7,9 @@ __pycache__/
 # Data: raw AirfRANS download and extracted tables are reproducible from src/extract.py
 data/
 
+# MLflow tracking store (local only)
+mlflow.db
+mlruns/
+
 # OS / editor
 .DS_Store
