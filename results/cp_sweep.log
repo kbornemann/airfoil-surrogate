@@ -1,0 +1,15 @@
+task=full val=random (10%, seed=0): train 720, val 80, test 200
+  best {'width': 256, 'depth': 4, 'lr': 0.001, 'weight_decay': 0.0, 'epochs': 1500}  val cp_mae=0.0122  test cp_mae=0.0136  test cl_from_cp_mae=0.0158  (104s)
+task=scarce val=random (10%, seed=0): train 180, val 20, test 200
+  best {'width': 256, 'depth': 4, 'lr': 0.003, 'weight_decay': 1e-05, 'epochs': 500}  val cp_mae=0.0260  test cp_mae=0.0249  test cl_from_cp_mae=0.0217  (23s)
+task=reynolds val=random (10%, seed=0): train 454, val 50, test 496
+  best {'width': 256, 'depth': 4, 'lr': 0.003, 'weight_decay': 0.0, 'epochs': 1500}  val cp_mae=0.0130  test cp_mae=0.0265  test cl_from_cp_mae=0.0289  (69s)
+task=reynolds val=edge (10%, seed=0): train 454, val 50, test 496
+  best {'width': 512, 'depth': 4, 'lr': 0.001, 'weight_decay': 0.0, 'epochs': 500}  val cp_mae=0.0182  test cp_mae=0.0246  test cl_from_cp_mae=0.0209  (79s)
+task=aoa val=random (10%, seed=0): train 724, val 80, test 196
+  best {'width': 256, 'depth': 4, 'lr': 0.001, 'weight_decay': 0.0, 'epochs': 500}  val cp_mae=0.0126  test cp_mae=0.0289  test cl_from_cp_mae=0.0196  (123s)
+task=aoa val=edge (10%, seed=0): train 724, val 80, test 196
+  best {'width': 256, 'depth': 2, 'lr': 0.001, 'weight_decay': 0.0, 'epochs': 500}  val cp_mae=0.0209  test cp_mae=0.0264  test cl_from_cp_mae=0.0184  (93s)
+2026/12/15 18:35:37 INFO mlflow.agent.hint: Load the `mlflow-trace-instrumentation` skill at /Users/kmbornemann/airfoil-surrogate/.venv/lib/python3.14/site-packages/mlflow/assistant/skills/mlflow-trace-instrumentation/SKILL.md before writing any tracing code; it ships with this MLflow install. Set MLFLOW_DISABLE_AGENT_HINT=1 to silence this.
+Wrote results to results/cp
+Logged 438 runs to MLflow experiment 'cp', parent run 2ae54007e6bb447bb4b5f210c530c6ab
