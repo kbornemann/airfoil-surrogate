@@ -98,6 +98,27 @@ def log_baseline_summary(summary: pd.DataFrame, config: dict, run_name: str,
         return parent.info.run_id
 
 
+def log_parent_with_children(run_name: str, config: dict, parent_params: dict, children: list[dict],
+                             artifacts: list[Path] = (), kind: str = "sweep") -> str:
+    """Generic: one parent run, plus one nested run per child dict with keys
+    ``name``, ``params``, ``metrics`` and optional ``tags``. Call ``init`` first."""
+    import mlflow
+
+    commit = git_commit()
+    with mlflow.start_run(run_name=run_name) as parent:
+        mlflow.set_tags({"kind": kind, "git_commit": commit})
+        mlflow.log_params(parent_params)
+        mlflow.log_text(yaml.safe_dump(config, sort_keys=False), "config.yaml")
+        for path in artifacts:
+            mlflow.log_artifact(str(path))
+        for c in children:
+            with mlflow.start_run(run_name=c["name"], nested=True):
+                mlflow.set_tags({"git_commit": commit, **c.get("tags", {})})
+                mlflow.log_params(c["params"])
+                mlflow.log_metrics(_finite(c["metrics"]))
+        return parent.info.run_id
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--results", type=Path, required=True, help="Output folder of train_baselines.py")

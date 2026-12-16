@@ -1,7 +1,7 @@
-"""Figures from a baseline run (the output folder of train_baselines.py).
+"""Comparison figures from one or more result folders (train_baselines.py / train_mlp.py output).
 
 Usage:
-    python src/plot_baselines.py --results results/baselines --data data/processed --out figures/baselines
+    python src/plot_baselines.py --results results/baselines results/mlp --data data/processed --out figures/baselines
 
 Writes:
   errors_by_task.png   test error of every model on every task (Cl MAE, Cd mean relative error)
@@ -28,9 +28,9 @@ from explore import BLUE, MUTED, TEXT_2  # noqa: E402
 
 # Fixed categorical order (reference palette): colour follows the model, whatever subset is shown.
 MODEL_COLOURS = {"poly_ridge": "#257de0", "gp": "#f47230", "gp_capped": "#00b894",
-                 "gp_linear": "#f2a600", "gbt": "#ee7fac"}
+                 "gp_linear": "#f2a600", "gbt": "#ee7fac", "mlp": "#008a17"}
 MODEL_LABELS = {"poly_ridge": "Poly ridge", "gp": "GP", "gp_capped": "GP, capped",
-                "gp_linear": "GP + linear", "gbt": "Boosted trees"}
+                "gp_linear": "GP + linear", "gbt": "Boosted trees", "mlp": "MLP"}
 RUN_ORDER = ["full/random", "scarce/random", "reynolds/random", "reynolds/edge", "aoa/random", "aoa/edge"]
 
 
@@ -113,6 +113,7 @@ def fig_refit_comparison(train_only: pd.DataFrame, refit: pd.DataFrame, out: Pat
     """Test error per model and run: final model trained on train only vs on train + val."""
     a = train_only.assign(run=train_only.task + "/" + train_only.val_strategy)
     b = refit.assign(run=refit.task + "/" + refit.val_strategy)
+    b = b[b.model.isin(set(a.model))]  # only models that have a train-only run to compare with
     models = _models_present(b)
     panels = [("cl", "test_mae", "Cl mean abs. error", 1.0), ("log_cd", "test_mean_rel", "Cd mean rel. error, %", 100.0)]
     x = np.arange(len(RUN_ORDER))
@@ -145,7 +146,8 @@ def fig_refit_comparison(train_only: pd.DataFrame, refit: pd.DataFrame, out: Pat
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--results", type=Path, default=Path("results/baselines"))
+    ap.add_argument("--results", type=Path, nargs="+", default=[Path("results/baselines"), Path("results/mlp")],
+                    help="One or more result folders; their models are shown side by side")
     ap.add_argument("--data", type=Path, default=Path("data/processed"))
     ap.add_argument("--out", type=Path, default=Path("figures/baselines"))
     ap.add_argument("--compare-train-only", type=Path, default=Path("results/baselines_train_only"),
@@ -153,8 +155,11 @@ def main() -> None:
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
-    summary = pd.read_csv(args.results / "summary.csv")
-    pred = pd.read_csv(args.results / "predictions.csv")
+    folders = [r for r in args.results if (r / "summary.csv").exists()]
+    summary = pd.concat([pd.read_csv(r / "summary.csv") for r in folders], ignore_index=True)
+    pred = pd.concat([pd.read_csv(r / "predictions.csv") for r in folders], ignore_index=True)
+    if summary.duplicated(["task", "val_strategy", "target", "model"]).any():
+        raise ValueError("The same model appears in more than one results folder")
     scalars = load_scalars(args.data)
     fig_errors_by_task(summary, args.out)
     fig_parity_full(pred, args.out)
