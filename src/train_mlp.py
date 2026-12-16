@@ -31,7 +31,7 @@ from data import add_geometric_features, load_scalars, make_split
 from evaluate import SELECTION_METRIC, regression_metrics
 from models import expand_grid
 
-TRANSFORMS = {"none": (lambda y: y, lambda z: z), "log": (np.log, np.exp)}
+from physics import TRANSFORMS, add_physics_priors, prior_values
 
 
 def _train_one(params: dict, training: dict, data: dict, transform: str, seed: int) -> dict:
@@ -45,8 +45,8 @@ def _train_one(params: dict, training: dict, data: dict, transform: str, seed: i
     m = MLPRegressor(**params, **training, seed=seed)
     t0 = time.perf_counter()
     # constant schedule: early stopping on val. cosine: fixed epochs, val only monitored.
-    res = m.fit(data["X_tr"], fwd(data["y_tr"]), data["X_va"], fwd(data["y_va"]))
-    return {"pred_va": inv(m.predict(data["X_va"])), "best_epoch": res.best_epoch,
+    res = m.fit(data["X_tr"], fwd(data["y_tr"], data["p_tr"]), data["X_va"], fwd(data["y_va"], data["p_va"]))
+    return {"pred_va": inv(m.predict(data["X_va"]), data["p_va"]), "best_epoch": res.best_epoch,
             "stopped_epoch": res.stopped_epoch, "best_val_loss": res.best_val_loss,
             "fit_s": time.perf_counter() - t0}
 
@@ -65,16 +65,18 @@ def _final_fit(params, training, data, transform, seed, refit, best_epoch):
         # epoch budget with its cosine schedule (best_epoch equals that budget).
         X = np.concatenate([data["X_tr"], data["X_va"]])
         y = np.concatenate([data["y_tr"], data["y_va"]])
-        m.fit(X, fwd(y), epochs=best_epoch)
+        p = np.concatenate([data["p_tr"], data["p_va"]])
+        m.fit(X, fwd(y, p), epochs=best_epoch)
     else:
-        m.fit(data["X_tr"], fwd(data["y_tr"]), data["X_va"], fwd(data["y_va"]))
+        m.fit(data["X_tr"], fwd(data["y_tr"], data["p_tr"]), data["X_va"], fwd(data["y_va"], data["p_va"]))
     fit_s = time.perf_counter() - t0
     t0 = time.perf_counter()
-    pred = inv(m.predict(data["X_te"]))
+    pred = inv(m.predict(data["X_te"]), data["p_te"])
     return pred, fit_s, time.perf_counter() - t0
 
 
 def sweep_and_evaluate(grid, training, data, column, transform, seed=0, refit=True, n_jobs=1):
+    data = {**{f"p_{k}": np.ones(len(data[f"y_{k}"])) for k in ("tr", "va", "te")}, **data}  # no prior given
     metric = SELECTION_METRIC[column]
     settings = expand_grid(grid)
     runs = Parallel(n_jobs=n_jobs)(
@@ -104,7 +106,9 @@ def run(config: dict, df: pd.DataFrame, n_jobs: int = 1):
             col = target["column"]
             data = {"X_tr": tr[features].to_numpy(float), "y_tr": tr[col].to_numpy(float),
                     "X_va": va[features].to_numpy(float), "y_va": va[col].to_numpy(float),
-                    "X_te": te[features].to_numpy(float), "y_te": te[col].to_numpy(float)}
+                    "X_te": te[features].to_numpy(float), "y_te": te[col].to_numpy(float),
+                    "p_tr": prior_values(tr, target), "p_va": prior_values(va, target),
+                    "p_te": prior_values(te, target)}
             t0 = time.perf_counter()
             res = sweep_and_evaluate(config["grid"], config["training"], data, col, target["transform"],
                                      config["seed"], config["refit_on_train_plus_val"], n_jobs)
@@ -154,7 +158,7 @@ def main() -> None:
     args = ap.parse_args()
 
     config = yaml.safe_load(args.config.read_text())
-    df = add_geometric_features(load_scalars(args.data))
+    df = add_physics_priors(add_geometric_features(load_scalars(args.data)))
     summary, selection, predictions, children = run(config, df, args.jobs)
 
     args.out.mkdir(parents=True, exist_ok=True)

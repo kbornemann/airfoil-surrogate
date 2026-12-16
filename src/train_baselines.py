@@ -35,30 +35,32 @@ from evaluate import SELECTION_METRIC, regression_metrics
 from models import expand_grid, make_model
 import tracking  # noqa: F401  (also disables MLflow telemetry)
 
-TRANSFORMS = {"none": (lambda y: y, lambda z: z), "log": (np.log, np.exp)}
+from physics import TRANSFORMS, add_physics_priors, prior_values
 
 
-def _fit_predict(family, params, X_tr, y_tr, X_eval, transform, seed):
+def _fit_predict(family, params, X_tr, y_tr, X_eval, transform, seed, p_tr=None, p_eval=None):
     """Fit one model in transformed target space and predict in original units."""
     fwd, inv = TRANSFORMS[transform]
     model = make_model(family, params, n_features=X_tr.shape[1], seed=seed)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # GP optimizer convergence chatter
         t0 = time.perf_counter()
-        model.fit(X_tr, fwd(y_tr))
+        model.fit(X_tr, fwd(y_tr, p_tr))
         fit_s = time.perf_counter() - t0
         t0 = time.perf_counter()
-        pred = inv(model.predict(X_eval))
+        pred = inv(model.predict(X_eval), p_eval)
         predict_s = time.perf_counter() - t0
     return pred, fit_s, predict_s
 
 
 def select_and_evaluate(family, grid, data, column, transform, seed=0, refit=False, n_jobs=1):
     """Grid search on val, then one test evaluation. ``data`` holds X/y for tr, va, te."""
+    data = {**{f"p_{k}": np.ones(len(data[f"y_{k}"])) for k in ("tr", "va", "te")}, **data}  # no prior given
     metric = SELECTION_METRIC[column]
     settings = expand_grid(grid)
     val_runs = Parallel(n_jobs=n_jobs)(
-        delayed(_fit_predict)(family, p, data["X_tr"], data["y_tr"], data["X_va"], transform, seed)
+        delayed(_fit_predict)(family, p, data["X_tr"], data["y_tr"], data["X_va"], transform, seed,
+                              data["p_tr"], data["p_va"])
         for p in settings)
     val_scores = [regression_metrics(data["y_va"], pred)[metric] for pred, _, _ in val_runs]
     best = int(np.nanargmin(val_scores))
@@ -68,9 +70,11 @@ def select_and_evaluate(family, grid, data, column, transform, seed=0, refit=Fal
     if refit:
         X_fit = np.concatenate([data["X_tr"], data["X_va"]])
         y_fit = np.concatenate([data["y_tr"], data["y_va"]])
+        p_fit = np.concatenate([data["p_tr"], data["p_va"]])
     else:
-        X_fit, y_fit = data["X_tr"], data["y_tr"]
-    pred_te, fit_s, predict_s = _fit_predict(family, params, X_fit, y_fit, data["X_te"], transform, seed)
+        X_fit, y_fit, p_fit = data["X_tr"], data["y_tr"], data["p_tr"]
+    pred_te, fit_s, predict_s = _fit_predict(family, params, X_fit, y_fit, data["X_te"], transform, seed,
+                                             p_fit, data["p_te"])
 
     selection = [{"params": json.dumps(p), "val_" + metric: s} for p, s in zip(settings, val_scores)]
     return {
@@ -95,7 +99,21 @@ def run(config: dict, df: pd.DataFrame, n_jobs: int = 1) -> tuple[pd.DataFrame, 
             col = target["column"]
             data = {"X_tr": tr[features].to_numpy(float), "y_tr": tr[col].to_numpy(float),
                     "X_va": va[features].to_numpy(float), "y_va": va[col].to_numpy(float),
-                    "X_te": te[features].to_numpy(float), "y_te": te[col].to_numpy(float)}
+                    "X_te": te[features].to_numpy(float), "y_te": te[col].to_numpy(float),
+                    "p_tr": prior_values(tr, target), "p_va": prior_values(va, target),
+                    "p_te": prior_values(te, target)}
+            if target.get("prior"):
+                # The formula on its own, no fitting: how much is left for the model to learn.
+                inv = TRANSFORMS[target["transform"]][1]
+                key = {"task": r["task"], "val_strategy": r["val_strategy"], "target": target["name"],
+                       "model": "physics_only"}
+                pv, pt = inv(0.0, data["p_va"]), inv(0.0, data["p_te"])
+                summary.append({**key, "params": json.dumps({"prior": target["prior"]}),
+                                **{f"val_{k}": v for k, v in regression_metrics(data["y_va"], pv).items()},
+                                **{f"test_{k}": v for k, v in regression_metrics(data["y_te"], pt).items()},
+                                "fit_s": 0.0, "predict_us_per_query": np.nan})
+                predictions.append(pd.DataFrame({**key, "name": te["name"].to_numpy(),
+                                                 "y_true": data["y_te"], "y_pred": pt}))
             for family, grid in config["models"].items():
                 t0 = time.perf_counter()
                 res = select_and_evaluate(family, grid, data, col, target["transform"],
@@ -126,7 +144,7 @@ def main() -> None:
     args = ap.parse_args()
 
     config = yaml.safe_load(args.config.read_text())
-    df = add_geometric_features(load_scalars(args.data))
+    df = add_physics_priors(add_geometric_features(load_scalars(args.data)))
     summary, selection, predictions = run(config, df, args.jobs)
 
     args.out.mkdir(parents=True, exist_ok=True)

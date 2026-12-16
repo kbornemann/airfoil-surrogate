@@ -1,0 +1,43 @@
+# Residual versions of the classical baselines; same grids as baselines.yaml.
+seed: 0
+val_fraction: 0.10
+
+# Geometric features, measured from the NACA camber line (see data.add_geometric_features).
+# alpha in degrees and raw Re: no input transforms; inputs are standardized inside each model.
+features: [thickness, max_camber, camber_pos, alpha_deg, reynolds]
+
+runs:
+  - {task: full, val_strategy: random}
+  - {task: scarce, val_strategy: random}
+  - {task: reynolds, val_strategy: random}
+  - {task: reynolds, val_strategy: edge}
+  - {task: aoa, val_strategy: random}
+  - {task: aoa, val_strategy: edge}
+
+# Residual targets (agreed 2026-12-16): the model learns only what the physics formula misses.
+# Priors are defined in src/physics.py. Scoring is always on the full Cl / Cd.
+targets:
+  - {name: cl_res_thin, column: cl, transform: minus_prior, prior: cl_thin}           # Cl - 2*pi*alpha
+  - {name: cl_res_camber, column: cl, transform: minus_prior, prior: cl_thin_camber}  # Cl - 2*pi*(alpha - alpha_L0)
+  - {name: log_cd_res_fp, column: cd, transform: log_ratio, prior: cd_flat_plate}     # log(Cd / flat-plate Cd)
+
+# false: the selected model is the one trained on train only (val stays held out).
+# true: after selection, refit on train + val (= the full official training set).
+refit_on_train_plus_val: true  # set 2026-12-15; train-only run kept in results/baselines_train_only
+
+# Every combination is trained on train and scored on val; the best val score wins.
+models:
+  poly_ridge:
+    degree: [1, 2, 3, 4]
+    alpha: [1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+  gp:
+    kernel: [rbf, matern52]
+  # Added 2026-12-15 after the plain GP blew up extrapolating to low Re (signal variance at its cap of 1000).
+  gp_capped:
+    kernel: [rbf, matern52]
+    variance_cap: [1, 10, 100]
+  gp_linear:
+    kernel: [rbf, matern52]
+  gbt:
+    learning_rate: [0.03, 0.1]
+    max_leaf_nodes: [15, 31, 63]

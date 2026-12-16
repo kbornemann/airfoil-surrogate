@@ -1,0 +1,199 @@
+quantity,variant,run,model,test_error
+lift,direct Cl,full/random,poly_ridge,0.014406246604494499
+lift,direct Cl,full/random,gp,0.011610202878917205
+lift,direct Cl,full/random,gp_capped,0.01161020965205847
+lift,direct Cl,full/random,gp_linear,0.012174430822714308
+lift,direct Cl,full/random,gbt,0.0308775040677025
+lift,direct Cl,scarce/random,poly_ridge,0.018590738153777448
+lift,direct Cl,scarce/random,gp,0.015238160668167593
+lift,direct Cl,scarce/random,gp_capped,0.015238160939134753
+lift,direct Cl,scarce/random,gp_linear,0.015421500355129535
+lift,direct Cl,scarce/random,gbt,0.05955103732101197
+lift,direct Cl,reynolds/random,poly_ridge,0.027138445942811035
+lift,direct Cl,reynolds/random,gp,0.014588171700647112
+lift,direct Cl,reynolds/random,gp_capped,0.01435137706576461
+lift,direct Cl,reynolds/random,gp_linear,0.014548908820327795
+lift,direct Cl,reynolds/random,gbt,0.035993641924641856
+lift,direct Cl,reynolds/edge,poly_ridge,0.027138445942811815
+lift,direct Cl,reynolds/edge,gp,0.014588171700806403
+lift,direct Cl,reynolds/edge,gp_capped,0.014573433716904026
+lift,direct Cl,reynolds/edge,gp_linear,0.014548908820337278
+lift,direct Cl,reynolds/edge,gbt,0.037873621823084284
+lift,direct Cl,aoa/random,poly_ridge,0.018192677235396783
+lift,direct Cl,aoa/random,gp,0.016335517652329743
+lift,direct Cl,aoa/random,gp_capped,0.016348082655303162
+lift,direct Cl,aoa/random,gp_linear,0.021595911682272182
+lift,direct Cl,aoa/random,gbt,0.14899878534329475
+lift,direct Cl,aoa/edge,poly_ridge,0.018138760689604218
+lift,direct Cl,aoa/edge,gp,0.016335517056123648
+lift,direct Cl,aoa/edge,gp_capped,0.01633549484803417
+lift,direct Cl,aoa/edge,gp_linear,0.021595911682272907
+lift,direct Cl,aoa/edge,gbt,0.1565278406268782
+lift,direct Cl,full/random,mlp,0.013153700300439962
+lift,direct Cl,scarce/random,mlp,0.017198528128333862
+lift,direct Cl,reynolds/random,mlp,0.02419508550955913
+lift,direct Cl,reynolds/edge,mlp,0.020966954832385847
+lift,direct Cl,aoa/random,mlp,0.017581557721725868
+lift,direct Cl,aoa/edge,mlp,0.01804215727060397
+lift,Cl − 2πα,full/random,physics_only,0.21423209633326046
+lift,Cl − 2πα,full/random,poly_ridge,0.014398511090800948
+lift,Cl − 2πα,full/random,gp,0.011966218728386071
+lift,Cl − 2πα,full/random,gp_capped,0.01250211046947478
+lift,Cl − 2πα,full/random,gp_linear,0.012174430822719984
+lift,Cl − 2πα,full/random,gbt,0.021072909490455774
+lift,Cl − 2πα,scarce/random,physics_only,0.21423209633326046
+lift,Cl − 2πα,scarce/random,poly_ridge,0.018012393171435534
+lift,Cl − 2πα,scarce/random,gp,0.015704125806061855
+lift,Cl − 2πα,scarce/random,gp_capped,0.01613499590106426
+lift,Cl − 2πα,scarce/random,gp_linear,0.015421500355128624
+lift,Cl − 2πα,scarce/random,gbt,0.034170280119995594
+lift,Cl − 2πα,reynolds/random,physics_only,0.20767138210674316
+lift,Cl − 2πα,reynolds/random,poly_ridge,0.027046992285407752
+lift,Cl − 2πα,reynolds/random,gp,0.014739717662937387
+lift,Cl − 2πα,reynolds/random,gp_capped,0.014732922773872904
+lift,Cl − 2πα,reynolds/random,gp_linear,0.014548908820340956
+lift,Cl − 2πα,reynolds/random,gbt,0.025620448902188803
+lift,Cl − 2πα,reynolds/edge,physics_only,0.20767138210674316
+lift,Cl − 2πα,reynolds/edge,poly_ridge,0.027046992285407412
+lift,Cl − 2πα,reynolds/edge,gp,0.014739717662892697
+lift,Cl − 2πα,reynolds/edge,gp_capped,0.01473292277382991
+lift,Cl − 2πα,reynolds/edge,gp_linear,0.014548908820339232
+lift,Cl − 2πα,reynolds/edge,gbt,0.025753547442754033
+lift,Cl − 2πα,aoa/random,physics_only,0.20811801252825007
+lift,Cl − 2πα,aoa/random,poly_ridge,0.018123838817291148
+lift,Cl − 2πα,aoa/random,gp,0.018450816397852943
+lift,Cl − 2πα,aoa/random,gp_capped,0.01845097730572636
+lift,Cl − 2πα,aoa/random,gp_linear,0.021595911682273736
+lift,Cl − 2πα,aoa/random,gbt,0.039741444416220545
+lift,Cl − 2πα,aoa/edge,physics_only,0.20811801252825007
+lift,Cl − 2πα,aoa/edge,poly_ridge,0.018138760051764197
+lift,Cl − 2πα,aoa/edge,gp,0.018450816397956177
+lift,Cl − 2πα,aoa/edge,gp_capped,0.01845081496480544
+lift,Cl − 2πα,aoa/edge,gp_linear,0.02159591168227405
+lift,Cl − 2πα,aoa/edge,gbt,0.039914354012473924
+lift,Cl − 2πα,full/random,mlp,0.011987255419064211
+lift,Cl − 2πα,scarce/random,mlp,0.01749496928598009
+lift,Cl − 2πα,reynolds/random,mlp,0.021279494221906732
+lift,Cl − 2πα,reynolds/edge,mlp,0.03209225404951468
+lift,Cl − 2πα,aoa/random,mlp,0.013995835641596883
+lift,Cl − 2πα,aoa/edge,mlp,0.01886281005272053
+lift,Cl − 2π(α − α_L0),full/random,physics_only,0.06182755355239826
+lift,Cl − 2π(α − α_L0),full/random,poly_ridge,0.0067545810445503425
+lift,Cl − 2π(α − α_L0),full/random,gp,0.006053542512021543
+lift,Cl − 2π(α − α_L0),full/random,gp_capped,0.0061348788257893135
+lift,Cl − 2π(α − α_L0),full/random,gp_linear,0.006070735633068678
+lift,Cl − 2π(α − α_L0),full/random,gbt,0.01198714857344842
+lift,Cl − 2π(α − α_L0),scarce/random,physics_only,0.06182755355239826
+lift,Cl − 2π(α − α_L0),scarce/random,poly_ridge,0.009504552660559702
+lift,Cl − 2π(α − α_L0),scarce/random,gp,0.008539197642196333
+lift,Cl − 2π(α − α_L0),scarce/random,gp_capped,0.008546598571434876
+lift,Cl − 2π(α − α_L0),scarce/random,gp_linear,0.008571345515809878
+lift,Cl − 2π(α − α_L0),scarce/random,gbt,0.024443534519588382
+lift,Cl − 2π(α − α_L0),reynolds/random,physics_only,0.06020790114503371
+lift,Cl − 2π(α − α_L0),reynolds/random,poly_ridge,0.03276173524495141
+lift,Cl − 2π(α − α_L0),reynolds/random,gp,0.007103489715459407
+lift,Cl − 2π(α − α_L0),reynolds/random,gp_capped,0.007175314629658018
+lift,Cl − 2π(α − α_L0),reynolds/random,gp_linear,0.007093719196270224
+lift,Cl − 2π(α − α_L0),reynolds/random,gbt,0.015393466924428072
+lift,Cl − 2π(α − α_L0),reynolds/edge,physics_only,0.06020790114503371
+lift,Cl − 2π(α − α_L0),reynolds/edge,poly_ridge,0.032761735244950234
+lift,Cl − 2π(α − α_L0),reynolds/edge,gp,0.00710348971513652
+lift,Cl − 2π(α − α_L0),reynolds/edge,gp_capped,0.007081554268736391
+lift,Cl − 2π(α − α_L0),reynolds/edge,gp_linear,0.00709371919690241
+lift,Cl − 2π(α − α_L0),reynolds/edge,gbt,0.01583815860020909
+lift,Cl − 2π(α − α_L0),aoa/random,physics_only,0.0960707679946395
+lift,Cl − 2π(α − α_L0),aoa/random,poly_ridge,0.011876620241474659
+lift,Cl − 2π(α − α_L0),aoa/random,gp,0.010416122475980576
+lift,Cl − 2π(α − α_L0),aoa/random,gp_capped,0.010712653868400377
+lift,Cl − 2π(α − α_L0),aoa/random,gp_linear,0.010546640969913385
+lift,Cl − 2π(α − α_L0),aoa/random,gbt,0.0328763074091797
+lift,Cl − 2π(α − α_L0),aoa/edge,physics_only,0.0960707679946395
+lift,Cl − 2π(α − α_L0),aoa/edge,poly_ridge,0.011876620241474728
+lift,Cl − 2π(α − α_L0),aoa/edge,gp,0.010416122474754985
+lift,Cl − 2π(α − α_L0),aoa/edge,gp_capped,0.010712653868394092
+lift,Cl − 2π(α − α_L0),aoa/edge,gp_linear,0.010546640968875507
+lift,Cl − 2π(α − α_L0),aoa/edge,gbt,0.03366697864907944
+lift,Cl − 2π(α − α_L0),full/random,mlp,0.006095888207588917
+lift,Cl − 2π(α − α_L0),scarce/random,mlp,0.008485279689858776
+lift,Cl − 2π(α − α_L0),reynolds/random,mlp,0.015347786859129771
+lift,Cl − 2π(α − α_L0),reynolds/edge,mlp,0.011236807248873814
+lift,Cl − 2π(α − α_L0),aoa/random,mlp,0.015769748340608427
+lift,Cl − 2π(α − α_L0),aoa/edge,mlp,0.01403678123209756
+drag,direct log Cd,full/random,poly_ridge,3.6035540467150016
+drag,direct log Cd,full/random,gp,1.786622915870519
+drag,direct log Cd,full/random,gp_capped,1.586062592188582
+drag,direct log Cd,full/random,gp_linear,2.1474543505923736
+drag,direct log Cd,full/random,gbt,3.1465848491479953
+drag,direct log Cd,scarce/random,poly_ridge,6.001350903386587
+drag,direct log Cd,scarce/random,gp,5.706331896761779
+drag,direct log Cd,scarce/random,gp_capped,5.420214775588542
+drag,direct log Cd,scarce/random,gp_linear,5.985495557036096
+drag,direct log Cd,scarce/random,gbt,7.759657019361225
+drag,direct log Cd,reynolds/random,poly_ridge,6.530952281325557
+drag,direct log Cd,reynolds/random,gp,4.78982013725163
+drag,direct log Cd,reynolds/random,gp_capped,9.67307025232887
+drag,direct log Cd,reynolds/random,gp_linear,3.2895065860345754
+drag,direct log Cd,reynolds/random,gbt,5.863758676181741
+drag,direct log Cd,reynolds/edge,poly_ridge,6.530952281325571
+drag,direct log Cd,reynolds/edge,gp,17.053908173106453
+drag,direct log Cd,reynolds/edge,gp_capped,9.6730686072631
+drag,direct log Cd,reynolds/edge,gp_linear,16.53951058263857
+drag,direct log Cd,reynolds/edge,gbt,5.52882773790693
+drag,direct log Cd,aoa/random,poly_ridge,2.7750917659684506
+drag,direct log Cd,aoa/random,gp,2.0933717345444935
+drag,direct log Cd,aoa/random,gp_capped,2.100200625389312
+drag,direct log Cd,aoa/random,gp_linear,2.101147719134892
+drag,direct log Cd,aoa/random,gbt,10.246476865460538
+drag,direct log Cd,aoa/edge,poly_ridge,2.775091765968398
+drag,direct log Cd,aoa/edge,gp,2.4040406449757774
+drag,direct log Cd,aoa/edge,gp_capped,2.404055533135606
+drag,direct log Cd,aoa/edge,gp_linear,2.1011477190103514
+drag,direct log Cd,aoa/edge,gbt,10.160509165989328
+drag,direct log Cd,full/random,mlp,0.6177760571691413
+drag,direct log Cd,scarce/random,mlp,1.8538722042329643
+drag,direct log Cd,reynolds/random,mlp,6.508439788057024
+drag,direct log Cd,reynolds/edge,mlp,6.738665004768754
+drag,direct log Cd,aoa/random,mlp,2.5982257302690512
+drag,direct log Cd,aoa/edge,mlp,2.337510377012593
+drag,log(Cd / flat plate),full/random,physics_only,37.799760756555216
+drag,log(Cd / flat plate),full/random,poly_ridge,3.598074652827274
+drag,log(Cd / flat plate),full/random,gp,1.678275734788155
+drag,log(Cd / flat plate),full/random,gp_capped,1.6737799659099564
+drag,log(Cd / flat plate),full/random,gp_linear,1.6807656913506257
+drag,log(Cd / flat plate),full/random,gbt,2.9464417887238943
+drag,log(Cd / flat plate),scarce/random,physics_only,37.799760756555216
+drag,log(Cd / flat plate),scarce/random,poly_ridge,6.006665401998352
+drag,log(Cd / flat plate),scarce/random,gp,5.700989231980399
+drag,log(Cd / flat plate),scarce/random,gp_capped,5.43808969470517
+drag,log(Cd / flat plate),scarce/random,gp_linear,5.975942095589516
+drag,log(Cd / flat plate),scarce/random,gbt,6.839891167658657
+drag,log(Cd / flat plate),reynolds/random,physics_only,37.228869343309725
+drag,log(Cd / flat plate),reynolds/random,poly_ridge,6.646748510761465
+drag,log(Cd / flat plate),reynolds/random,gp,3.115960925693927
+drag,log(Cd / flat plate),reynolds/random,gp_capped,2.8082609056110495
+drag,log(Cd / flat plate),reynolds/random,gp_linear,3.121725882556356
+drag,log(Cd / flat plate),reynolds/random,gbt,4.97169230445608
+drag,log(Cd / flat plate),reynolds/edge,physics_only,37.228869343309725
+drag,log(Cd / flat plate),reynolds/edge,poly_ridge,6.646748510761452
+drag,log(Cd / flat plate),reynolds/edge,gp,17.022837450137278
+drag,log(Cd / flat plate),reynolds/edge,gp_capped,2.8082614066666975
+drag,log(Cd / flat plate),reynolds/edge,gp_linear,1.9997833142404542
+drag,log(Cd / flat plate),reynolds/edge,gbt,4.768079594909942
+drag,log(Cd / flat plate),aoa/random,physics_only,43.31825699347393
+drag,log(Cd / flat plate),aoa/random,poly_ridge,2.774866008107344
+drag,log(Cd / flat plate),aoa/random,gp,2.038011323852913
+drag,log(Cd / flat plate),aoa/random,gp_capped,2.0533285694501267
+drag,log(Cd / flat plate),aoa/random,gp_linear,2.057499206074618
+drag,log(Cd / flat plate),aoa/random,gbt,9.964977947232246
+drag,log(Cd / flat plate),aoa/edge,physics_only,43.31825699347393
+drag,log(Cd / flat plate),aoa/edge,poly_ridge,2.774866008107258
+drag,log(Cd / flat plate),aoa/edge,gp,2.0380113234918307
+drag,log(Cd / flat plate),aoa/edge,gp_capped,2.0533285695519257
+drag,log(Cd / flat plate),aoa/edge,gp_linear,2.0574999615182232
+drag,log(Cd / flat plate),aoa/edge,gbt,10.182563586266742
+drag,log(Cd / flat plate),full/random,mlp,0.5992377747438293
+drag,log(Cd / flat plate),scarce/random,mlp,2.0558084212038708
+drag,log(Cd / flat plate),reynolds/random,mlp,7.32288865799169
+drag,log(Cd / flat plate),reynolds/edge,mlp,9.99794073139586
+drag,log(Cd / flat plate),aoa/random,mlp,2.9696596609087855
+drag,log(Cd / flat plate),aoa/edge,mlp,2.39169329214416

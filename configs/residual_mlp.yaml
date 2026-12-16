@@ -1,0 +1,40 @@
+# Residual version of the MLP; same grid and training as mlp.yaml.
+seed: 0
+val_fraction: 0.10
+features: [thickness, max_camber, camber_pos, alpha_deg, reynolds]
+
+runs:
+  - {task: full, val_strategy: random}
+  - {task: scarce, val_strategy: random}
+  - {task: reynolds, val_strategy: random}
+  - {task: reynolds, val_strategy: edge}
+  - {task: aoa, val_strategy: random}
+  - {task: aoa, val_strategy: edge}
+
+# Residual targets (agreed 2026-12-16): the model learns only what the physics formula misses.
+# Priors are defined in src/physics.py. Scoring is always on the full Cl / Cd.
+targets:
+  - {name: cl_res_thin, column: cl, transform: minus_prior, prior: cl_thin}           # Cl - 2*pi*alpha
+  - {name: cl_res_camber, column: cl, transform: minus_prior, prior: cl_thin_camber}  # Cl - 2*pi*(alpha - alpha_L0)
+  - {name: log_cd_res_fp, column: cd, transform: log_ratio, prior: cd_flat_plate}     # log(Cd / flat-plate Cd)
+
+# Fixed training setup. Activation is SiLU (see mlp.build_mlp).
+# Changed 2026-12-15 from constant LR + early stopping (patience 200, max 3000 epochs) to a
+# fixed epoch budget with cosine decay to 0: retraining with a constant LR for a fixed number of
+# epochs made test error depend strongly on the seed. Old results: results/mlp_constant_lr.
+training:
+  batch_size: 64
+  schedule: cosine
+
+# Full grid: every combination is trained on train for its epoch budget and its final
+# weights are scored on val.
+grid:
+  width: [64, 128, 256]
+  depth: [2, 3, 4]
+  lr: [1.0e-3, 3.0e-3, 1.0e-2]
+  weight_decay: [0.0, 1.0e-5, 1.0e-4]
+  epochs: [500, 1500]
+
+# After selection, retrain the chosen config on train + val with exactly the same recipe
+# (same epoch budget and cosine schedule).
+refit_on_train_plus_val: true

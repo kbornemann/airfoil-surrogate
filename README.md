@@ -79,6 +79,44 @@ Hyperparameters for every model are chosen by grid search on the validation set 
 | aoa / random | 2.8% | 2.1% | 2.1% | **2.1%** | 10.2% | 2.6% |
 | aoa / edge | 2.8% | 2.4% | 2.4% | **2.1%** | 10.2% | 2.3% |
 
+### Residual models: physics formula + learned correction
+
+Instead of learning Cl or Cd from scratch, these models learn only what a simple formula gets wrong (formulas in `src/physics.py`):
+
+- **Lift:** thin-airfoil theory, Cl ≈ 2π(α − α_L0), where α_L0 is each airfoil's zero-lift angle computed from its camber line. The plain 2πα (no camber term) was also tried.
+- **Drag:** turbulent flat-plate friction on both sides, Cd ≈ 2 × 0.074 / Re^0.2. The model learns log(Cd / formula).
+
+Same models, grids and selection as above. On its own, the lift formula is off by 0.06 on average and the drag formula by about 38%.
+
+**Lift MAE on test, residual on 2π(α − α_L0)**
+
+| Task / validation | Poly ridge | GP | GP capped | GP + linear | Boosted trees | MLP |
+|---|---|---|---|---|---|---|
+| full | 0.0068 | **0.0061** | 0.0061 | 0.0061 | 0.0120 | 0.0061 |
+| scarce | 0.0095 | 0.0085 | 0.0085 | 0.0086 | 0.0244 | **0.0085** |
+| reynolds / random | 0.0328 | 0.0071 | 0.0072 | **0.0071** | 0.0154 | 0.0153 |
+| reynolds / edge | 0.0328 | 0.0071 | **0.0071** | 0.0071 | 0.0158 | 0.0112 |
+| aoa / random | 0.0119 | **0.0104** | 0.0107 | 0.0105 | 0.0329 | 0.0158 |
+| aoa / edge | 0.0119 | **0.0104** | 0.0107 | 0.0105 | 0.0337 | 0.0140 |
+
+**Drag mean relative error on test, residual on flat-plate friction**
+
+| Task / validation | Poly ridge | GP | GP capped | GP + linear | Boosted trees | MLP |
+|---|---|---|---|---|---|---|
+| full | 3.6% | 1.7% | 1.7% | 1.7% | 2.9% | **0.6%** |
+| scarce | 6.0% | 5.7% | 5.4% | 6.0% | 6.8% | **2.1%** |
+| reynolds / random | 6.6% | 3.1% | **2.8%** | 3.1% | 5.0% | 7.3% |
+| reynolds / edge | 6.6% | 17.0% | 2.8% | **2.0%** | 4.8% | 10.0% |
+| aoa / random | 2.8% | **2.0%** | 2.1% | 2.1% | 10.0% | 3.0% |
+| aoa / edge | 2.8% | **2.0%** | 2.1% | 2.1% | 10.2% | 2.4% |
+
+- **The camber-corrected lift formula about halves the lift error** of every GP on every task, and of the MLP inside the training range (full: 0.0132 → 0.0061). GPs and MLP now tie at 0.0061 on `full`. Plain 2πα barely helps, except for boosted trees in angle extrapolation.
+- **Flat-plate friction stops the Re blow-up of GP + linear and GP capped** (reynolds / edge: 16.5% → 2.0% and 9.7% → 2.8%). It does not fix the plain GP, and it makes the MLP worse in Re extrapolation (6.7% → 10.0%).
+- **Poly ridge gets worse on reynolds with the lift formula** (0.027 → 0.033). The smaller leftover makes validation pick a degree-4 polynomial, which shoots off at the ends of the Re range.
+
+![Residual lift comparison](figures/residual/residual_lift.png)
+![Residual drag comparison](figures/residual/residual_drag.png)
+
 ### Surface pressure, Cp
 
 One MLP predicts all 256 surface points at once. The physics check integrates the predicted Cp around the airfoil to get pressure lift, and compares it with the same integral of the true Cp.
@@ -147,6 +185,9 @@ python src/train_mlp.py                                                   # resu
 python src/train_cp.py                                                    # results/cp
 python src/plot_baselines.py                                              # figures/baselines
 python src/plot_cp.py                                                     # figures/cp
+python src/train_baselines.py --config configs/residual_baselines.yaml --out results/residual_baselines
+python src/train_mlp.py --config configs/residual_mlp.yaml --out results/residual_mlp
+python src/compare_residual.py                                            # figures/residual
 pytest -q
 ```
 
@@ -171,6 +212,8 @@ src/
   evaluate.py         metrics
   plot_baselines.py   comparison figures
   plot_cp.py          Cp model figures
+  physics.py          thin-airfoil and flat-plate formulas for residual models
+  compare_residual.py direct vs residual comparison
   tracking.py         MLflow helpers
 tests/      pytest suite
 results/    summary.csv / selection.csv / predictions per model family
@@ -182,7 +225,7 @@ figures/    exploration and comparison figures
 - [x] Data extraction, exploration, classical baselines
 - [x] MLP for Cl and Cd
 - [x] Surface Cp model and physics check
-- [ ] Residual model on top of thin-airfoil theory (2πα)
+- [x] Residual models on thin-airfoil theory and flat-plate friction
 - [ ] Ensembles and calibrated uncertainty
 - [ ] Extrapolation and failure-mode analysis
 - [ ] Cost accounting and write-up
