@@ -52,8 +52,13 @@ class LinearPlusGP(RegressorMixin, BaseEstimator):
         self.gp_ = _gp(gp_kernel(self.kernel, X.shape[1]), self.seed).fit(X, y - self.linear_.predict(X))
         return self
 
-    def predict(self, X):
+    def predict(self, X, return_std: bool = False):
+        """With ``return_std``, the std comes from the GP part only (the linear trend's own
+        fitting uncertainty is ignored; it is small with hundreds of training cases)."""
         X = np.asarray(X, float)
+        if return_std:
+            mu, std = self.gp_.predict(X, return_std=True)
+            return self.linear_.predict(X) + mu, std
         return self.linear_.predict(X) + self.gp_.predict(X)
 
 

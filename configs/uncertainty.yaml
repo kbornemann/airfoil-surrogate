@@ -1,0 +1,39 @@
+# Uncertainty: MLP deep ensemble vs Gaussian-process predictive std. Choices agreed 2026-12-17.
+seed: 0
+val_fraction: 0.10
+features: [thickness, max_camber, camber_pos, alpha_deg, reynolds]
+
+runs:
+  - {task: full, val_strategy: random}
+  - {task: scarce, val_strategy: random}
+  - {task: reynolds, val_strategy: random}
+  - {task: reynolds, val_strategy: edge}
+  - {task: aoa, val_strategy: random}
+  - {task: aoa, val_strategy: edge}
+
+# Same residual targets for every model (like-for-like). Uncertainty is computed in the
+# model's own target space: Cl units for lift, log(Cd) units (~ relative error) for drag.
+targets:
+  - {name: cl_res_camber, column: cl, transform: minus_prior, prior: cl_thin_camber}
+  - {name: log_cd_res_fp, column: cd, transform: log_ratio, prior: cd_flat_plate}
+
+# MLP ensemble: the config already selected in results/residual_mlp, retrained on train + val
+# with these seeds (differences between members come from the random start and batch order only).
+mlp:
+  selected_from: results/residual_mlp/summary.csv
+  seeds: [0, 1, 2, 3, 4]
+  training: {batch_size: 64, schedule: cosine}
+
+# GPs: settings already selected in results/residual_baselines, refit on train + val;
+# uncertainty = the GP's predictive standard deviation.
+gp:
+  selected_from: results/residual_baselines/summary.csv
+  models: [gp, gp_capped, gp_linear]
+
+# Central intervals checked for coverage, assuming a normal distribution around the prediction.
+levels: [0.5, 0.8, 0.9, 0.95]
+
+# Recalibration (agreed 2026-12-17), for the MLP ensemble and every GP: fit each model on train
+# only, predict val, and multiply its test sigma by the one factor that maximises the Gaussian
+# likelihood on val (s^2 = mean((error / sigma)^2)). Raw and recalibrated results are both kept.
+recalibrate: {method: nll, models: all}

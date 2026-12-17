@@ -97,7 +97,7 @@ For comparison, one AirfRANS simulation is a full RANS solve on a mesh of about 
 - Results hold only for NACA 4- and 5-digit airfoils, k-ω SST RANS, incompressible flow, Re 2–6 M and α −5° to 15°.
 - No stall or strongly separated flow is in the data.
 - The models take NACA parameters as inputs, so they cannot handle arbitrary shapes yet.
-- Uncertainty estimates are not yet calibrated (planned).
+- Uncertainty intervals assume normally distributed errors. Real errors have heavy tails, and rare separated-flow cases (thin cambered airfoils at negative α) are missed confidently by every model.
 
 ## Reproduce
 
@@ -128,6 +128,9 @@ python src/plot_cp.py                                                     # figu
 python src/train_baselines.py --config configs/residual_baselines.yaml --out results/residual_baselines
 python src/train_mlp.py --config configs/residual_mlp.yaml --out results/residual_mlp
 python src/compare_residual.py                                            # figures/residual
+python src/uncertainty.py                                                 # results/uncertainty
+python src/plot_uncertainty.py                                            # figures/uncertainty
+python src/plot_mlp_vs_baselines.py                                       # figures/mlp_vs_baselines
 pytest -q
 ```
 
@@ -154,6 +157,9 @@ src/
   plot_cp.py          Cp model figures
   physics.py          thin-airfoil and flat-plate formulas for residual models
   compare_residual.py direct vs residual comparison
+  uncertainty.py      MLP ensembles vs GP uncertainty, calibration checks and recalibration
+  plot_uncertainty.py calibration and error-vs-uncertainty figures
+  plot_mlp_vs_baselines.py  MLP vs every baseline, per task
   tracking.py         MLflow helpers
 tests/      pytest suite
 results/    summary.csv / selection.csv / predictions per model family
@@ -166,7 +172,7 @@ figures/    exploration and comparison figures
 - [x] MLP for Cl and Cd
 - [x] Surface Cp model and physics check
 - [x] Residual models on thin-airfoil theory and flat-plate friction
-- [ ] Ensembles and calibrated uncertainty
+- [x] Ensembles and calibrated uncertainty
 - [ ] Extrapolation and failure-mode analysis
 - [ ] Cost accounting and write-up
 

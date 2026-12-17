@@ -1,0 +1,55 @@
+seed: 0
+val_fraction: 0.1
+features:
+- thickness
+- max_camber
+- camber_pos
+- alpha_deg
+- reynolds
+runs:
+- task: full
+  val_strategy: random
+- task: scarce
+  val_strategy: random
+- task: reynolds
+  val_strategy: random
+- task: reynolds
+  val_strategy: edge
+- task: aoa
+  val_strategy: random
+- task: aoa
+  val_strategy: edge
+targets:
+- name: cl_res_camber
+  column: cl
+  transform: minus_prior
+  prior: cl_thin_camber
+- name: log_cd_res_fp
+  column: cd
+  transform: log_ratio
+  prior: cd_flat_plate
+mlp:
+  selected_from: results/residual_mlp/summary.csv
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  training:
+    batch_size: 64
+    schedule: cosine
+gp:
+  selected_from: results/residual_baselines/summary.csv
+  models:
+  - gp
+  - gp_capped
+  - gp_linear
+levels:
+- 0.5
+- 0.8
+- 0.9
+- 0.95
+recalibrate:
+  method: nll
+  models: all
