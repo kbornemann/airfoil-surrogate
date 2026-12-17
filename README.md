@@ -2,6 +2,8 @@
 
 Machine-learning surrogates for 2D airfoil CFD. Given an airfoil shape, angle of attack and Reynolds number, the models predict **lift (Cl)**, **drag (Cd)** and the **surface pressure distribution (Cp)** in microseconds instead of the minutes-to-hours a RANS simulation takes.
 
+**Full write-up with results: [REPORT.md](REPORT.md).**
+
 The project compares simple classical models with neural networks. It tests every model on more than accuracy:
 
 - **Interpolation:** does it work on new airfoils inside the training range?
@@ -190,7 +192,7 @@ figures/    exploration and comparison figures
 - [x] Ensembles and calibrated uncertainty
 - [x] Extrapolation and failure-mode analysis
 - [x] Cost accounting
-- [ ] Write-up
+- [x] Write-up ([REPORT.md](REPORT.md))
 
 ## Citation
 
