@@ -13,3 +13,4 @@ mlruns/
 
 # OS / editor
 .DS_Store
+results/*.log
