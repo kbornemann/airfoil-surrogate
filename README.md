@@ -83,14 +83,20 @@ One MLP predicts all 256 surface points at once. The physics check integrates th
 
 ## Cost
 
-| Model | Fit | Prediction |
-|---|---|---|
-| Polynomial ridge | milliseconds | about 2 µs per case |
-| GP | about 3 s | about 7 µs per case |
-| MLP (Cl or Cd) | seconds to minutes per network on CPU | microseconds per case |
-| Cp MLP | 1–12 s per final network on CPU | about 2 µs per case (256 points) |
+One AirfRANS simulation takes about **25 min on 16 CPU cores** (AirfRANS paper, Table 4; meshes of 250,000–300,000 cells). The surrogates were timed on a single CPU core, trained on the full training set (800 cases):
 
-For comparison, one AirfRANS simulation is a full RANS solve on a mesh of about 250,000 cells.
+| Model | Training | Prediction per case (batch) |
+|---|---|---|
+| Polynomial ridge | < 0.01 s | 2 µs |
+| GP (all variants) | 3–4 s | 7–9 µs |
+| Boosted trees | 0.2–0.8 s | 30–150 µs |
+| MLP, one network | 4–10 s | 1 µs |
+| MLP ensemble (5) | 20–50 s | 6 µs |
+| Cp network (256 points) | 17 s | 3 µs |
+
+Training and prediction are negligible next to CFD, so the only real cost is the training data: 800 runs (about 330 h on the 16-core machine). The surrogate pays off once it replaces more CFD runs than it took to build: after 800 designs, or 200 designs with the scarce training set.
+
+![Cost](figures/cost/cost.png)
 
 ## Limitations
 
@@ -133,6 +139,8 @@ python src/plot_uncertainty.py                                            # figu
 python src/plot_mlp_vs_baselines.py                                       # figures/mlp_vs_baselines
 python src/failure_modes.py                                               # results/failure_modes (reads raw data)
 python src/plot_failure_modes.py                                          # figures/failure_modes
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python src/cost.py               # results/cost (single-core timings)
+python src/plot_cost.py                                                   # figures/cost
 pytest -q
 ```
 
@@ -165,6 +173,8 @@ src/
   separation.py       separated-flow detection from the wall shear stress
   failure_modes.py    error vs distance from the training data, failures, separation
   plot_failure_modes.py  extrapolation and separation figures
+  cost.py             single-core training/prediction benchmark and break-even
+  plot_cost.py        cost figure
   tracking.py         MLflow helpers
 tests/      pytest suite
 results/    summary.csv / selection.csv / predictions per model family
@@ -179,7 +189,8 @@ figures/    exploration and comparison figures
 - [x] Residual models on thin-airfoil theory and flat-plate friction
 - [x] Ensembles and calibrated uncertainty
 - [x] Extrapolation and failure-mode analysis
-- [ ] Cost accounting and write-up
+- [x] Cost accounting
+- [ ] Write-up
 
 ## Citation
 
