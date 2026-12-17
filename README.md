@@ -95,7 +95,7 @@ For comparison, one AirfRANS simulation is a full RANS solve on a mesh of about 
 ## Limitations
 
 - Results hold only for NACA 4- and 5-digit airfoils, k-ω SST RANS, incompressible flow, Re 2–6 M and α −5° to 15°.
-- No stall or strongly separated flow is in the data.
+- No stall in the data, but 169 of 1000 cases have separated flow (backward wall friction): trailing-edge separation at high α, and lower-surface separation on thin cambered airfoils at negative α. All models fail 2–5× more often on these cases.
 - The models take NACA parameters as inputs, so they cannot handle arbitrary shapes yet.
 - Uncertainty intervals assume normally distributed errors. Real errors have heavy tails, and rare separated-flow cases (thin cambered airfoils at negative α) are missed confidently by every model.
 
@@ -131,6 +131,8 @@ python src/compare_residual.py                                            # figu
 python src/uncertainty.py                                                 # results/uncertainty
 python src/plot_uncertainty.py                                            # figures/uncertainty
 python src/plot_mlp_vs_baselines.py                                       # figures/mlp_vs_baselines
+python src/failure_modes.py                                               # results/failure_modes (reads raw data)
+python src/plot_failure_modes.py                                          # figures/failure_modes
 pytest -q
 ```
 
@@ -160,6 +162,9 @@ src/
   uncertainty.py      MLP ensembles vs GP uncertainty, calibration checks and recalibration
   plot_uncertainty.py calibration and error-vs-uncertainty figures
   plot_mlp_vs_baselines.py  MLP vs every baseline, per task
+  separation.py       separated-flow detection from the wall shear stress
+  failure_modes.py    error vs distance from the training data, failures, separation
+  plot_failure_modes.py  extrapolation and separation figures
   tracking.py         MLflow helpers
 tests/      pytest suite
 results/    summary.csv / selection.csv / predictions per model family
@@ -173,7 +178,7 @@ figures/    exploration and comparison figures
 - [x] Surface Cp model and physics check
 - [x] Residual models on thin-airfoil theory and flat-plate friction
 - [x] Ensembles and calibrated uncertainty
-- [ ] Extrapolation and failure-mode analysis
+- [x] Extrapolation and failure-mode analysis
 - [ ] Cost accounting and write-up
 
 ## Citation
