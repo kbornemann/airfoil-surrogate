@@ -1,14 +1,8 @@
 # Surrogate models for 2D airfoil aerodynamics: accuracy, physics priors, uncertainty and failure modes
 
-## Abstract
+## Summary
 
-**Background.** Computational fluid dynamics (CFD) of airfoils resolves lift, drag and surface pressure accurately, but each steady RANS simulation in the AirfRANS dataset takes about 25 min on 16 CPU cores. Surrogate models can replace the solver when many designs need to be evaluated. Their value depends on how they behave outside the training data, whether their uncertainty estimates can be trusted and where they fail.
-
-**Methods.** Polynomial ridge regression, Gaussian processes (GPs), gradient-boosted trees and multilayer perceptrons (MLPs) were trained on the 1000 AirfRANS simulations. Five inputs (thickness, maximum camber, camber position, angle of attack and Reynolds number) were mapped to the lift coefficient, the drag coefficient and the surface pressure distribution. The models were evaluated on four tasks: interpolation, scarce data, Reynolds extrapolation and angle-of-attack extrapolation. Physics priors from thin-airfoil theory and flat-plate friction were tested, MLP ensembles were compared with GP uncertainty and separated flow was detected from the wall shear stress (WSS).
-
-**Results.** Learning only the correction to thin-airfoil theory with camber halved the lift error of all GPs and of the MLP (0.012–0.013 to 0.006 on the main test set). The MLP gave the lowest drag error inside the training range (0.6% against 1.6% for the best GP), but was 2–3× worse than a GP with a linear trend in Reynolds extrapolation. A single network predicted the surface pressure with a mean error of 0.014, and the lift integrated from it agreed with the CFD within 0.016. The spread of a 5-member MLP ensemble ranked errors better than the GP standard deviation (rank correlation 0.51 against 0.31), but its intervals were about 3× too narrow before recalibration. Separated flow occurred in 169 of the 1000 cases, and all models failed 2–5× more often on these cases.
-
-**Conclusions.** For lift, the physics prior had a larger effect than the choice of model. Separated flow is the main failure mode and is not captured by the uncertainty estimates. Training takes seconds and prediction takes microseconds, so the cost is dominated by the CFD runs for the training data: a surrogate pays off after as many evaluated designs as training simulations (200–800).
+Polynomial ridge regression, Gaussian processes (GPs), gradient-boosted trees and multilayer perceptrons (MLPs) were trained on the 1000 AirfRANS RANS simulations to predict lift, drag and surface pressure (Cp) of NACA airfoils from five geometric and flow inputs. Subtracting thin-airfoil theory with camber halved the lift error (0.012–0.013 to 0.006). The MLP was most accurate for drag inside the training range (0.6%), while a GP with a linear trend was most robust in extrapolation. MLP ensembles ranked errors better than GPs but needed recalibration. Separated flow, detected from the wall shear stress (WSS), was the main failure mode and was not flagged by any uncertainty estimate. Since prediction takes microseconds, the cost is set by the computational fluid dynamics (CFD) runs for the training data.
 
 ---
 
